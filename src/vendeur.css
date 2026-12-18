@@ -1,0 +1,495 @@
+/* Parcours vendeur : version mobile (maquette Figma), puis tablette et ordinateur en bas du fichier. */
+:root {
+  --rose-pale: #f5e8eb;
+  --ambre-clair: #fdefe1;
+  --ambre-texte: #a8590c;
+  --titre-1: 700 24px/32px "Poppins", sans-serif;
+}
+
+/* ---------- Formulaires ---------- */
+.champ select {
+  width: 100%;
+  height: 48px;
+  padding: 0 40px 0 14px;
+  border: 1px solid var(--quartz-fume);
+  border-radius: 10px;
+  background: var(--blanc) url("/assets/icons/chevron-tri.svg") right 14px center no-repeat;
+  color: inherit;
+  font: var(--corps);
+  appearance: none;
+  cursor: pointer;
+}
+.champ select:has(option[value=""]:checked) { color: var(--taupe-mineral); }
+.champ select option { color: var(--obsidienne-prune); }
+.champ select:focus { border-color: var(--ambre-solaire); outline: 1px solid var(--ambre-solaire); outline-offset: 0; }
+.champ__etiquette { padding: 0; font: 600 12px/15px "Inter", sans-serif; }
+fieldset.champ { display: block; }
+fieldset.champ > legend { margin-bottom: 12px; }
+fieldset.champ > .erreur { margin-top: 6px; }
+
+.champ-fichier { display: flex; flex-direction: column; gap: 6px; }
+.depot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 104px;
+  padding: 12px 16px;
+  border: 1.5px dashed var(--quartz-fume);
+  border-radius: 12px;
+  background: var(--sable-de-soie);
+  color: var(--taupe-mineral);
+  font: var(--legende);
+  text-align: center;
+  cursor: pointer;
+}
+.depot__titre { color: var(--obsidienne-prune); font: var(--corps-fort); overflow-wrap: anywhere; }
+.depot.est-survole { border-color: var(--bordeaux); background: var(--rose-pale); }
+.depot:has(:focus-visible), .photo-ronde:has(:focus-visible) { outline: 2px solid var(--bordeaux); outline-offset: 2px; }
+
+.photo-ronde { display: flex; align-items: center; gap: 14px; border-radius: 12px; color: var(--taupe-mineral); font: var(--legende); cursor: pointer; }
+.photo-ronde__image { display: grid; flex-shrink: 0; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--sable-de-soie); overflow: hidden; }
+.photo-ronde__image img[src^="data:"] { width: 100%; height: 100%; object-fit: cover; }
+.photo-ronde strong { display: block; color: var(--bordeaux); font: var(--corps-fort); }
+.photo-ronde__titre { color: var(--obsidienne-prune); font: var(--corps-fort); }
+.photo-ronde--logo .photo-ronde__image { width: 72px; height: 72px; }
+
+/* ---------- Devenir vendeur ---------- */
+.vendre__accroche { display: flex; flex-direction: column; gap: 14px; padding: 28px 20px; background: var(--sable-de-soie); }
+.vendre__photo { width: 100%; height: 200px; border-radius: 16px; object-fit: cover; }
+.vendre__texte { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; color: var(--taupe-mineral); }
+.vendre__texte h1 { color: var(--obsidienne-prune); font: var(--titre-1); }
+.vendre__etiquette { padding: 4px 10px; border-radius: 999px; background: var(--ambre-clair); color: var(--ambre-texte); font: var(--legende-forte); }
+.vendre__connexion a { color: var(--bordeaux); font: var(--corps-fort); }
+.vendre__etapes { padding: 24px var(--bord) 4px; }
+.vendre__etapes h2 { margin-bottom: 12px; font: var(--titre-3); }
+.vendre__etapes ol { display: grid; gap: 12px; }
+.vendre__etapes li { display: flex; align-items: center; gap: 14px; }
+.vendre__etapes li > span { display: grid; flex-shrink: 0; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--rose-pale); }
+.vendre__etapes h3 { margin-bottom: 2px; font: var(--corps-fort); }
+.vendre__etapes p { color: var(--taupe-mineral); font: var(--legende); }
+.vendre__conditions { padding: 20px var(--bord) 24px; }
+
+/* ---------- Vérification du téléphone ---------- */
+.verification { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 48px 0 32px; color: var(--taupe-mineral); text-align: center; }
+.verification__picto { display: grid; place-items: center; width: 104px; height: 104px; border-radius: 50%; background: var(--sable-de-soie); }
+.verification h1 { color: var(--obsidienne-prune); font: var(--titre-1); }
+.verification > p { max-width: 300px; }
+.verification .verification__renvoi { display: flex; align-items: center; gap: 6px; }
+.verification__lien { color: var(--bordeaux); font: var(--corps-fort); }
+.verification .verification__demo { max-width: none; padding: 8px 12px; border-radius: 8px; background: var(--sable-de-soie); font: var(--legende); }
+
+.code { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 48px)); gap: 8px; margin-top: 8px; }
+.code input { position: absolute; inset: 0; z-index: 1; width: 100%; padding: 0; border: 0; opacity: 0; font-size: 16px; cursor: text; }
+.code span { display: grid; place-items: center; height: 56px; border: 1px solid var(--quartz-fume); border-radius: 10px; background: var(--blanc); color: var(--obsidienne-prune); font: 600 20px/28px "Poppins", sans-serif; }
+.code .est-rempli { border-color: var(--obsidienne-prune); }
+.code input:focus ~ .est-actif, .code:has(input:focus):not(:has(.est-actif)) span:last-child { border: 2px solid var(--ambre-solaire); }
+
+/* ---------- Création de la boutique ---------- */
+.assistant { padding: 20px 16px 32px; }
+.assistant__formulaire { display: flex; flex-direction: column; gap: 16px; }
+.assistant h1 { font: var(--titre-1); }
+.assistant__intro { color: var(--taupe-mineral); }
+.assistant__paire { display: grid; gap: 16px; }
+.assistant__aide { display: none; }
+
+.progression p { display: flex; justify-content: space-between; margin-bottom: 8px; color: var(--taupe-mineral); font: var(--legende); }
+.progression strong { color: var(--bordeaux); font: var(--legende-forte); }
+.progression div { display: flex; gap: 6px; }
+.progression div span { flex: 1; height: 6px; border-radius: 3px; background: var(--quartz-fume); }
+.progression div .est-faite { background: var(--bordeaux); }
+
+.barre-fixe--duo .bouton { flex: 1; padding: 0 16px; }
+.barre-fixe--duo .bouton:first-child { flex: none; width: auto; }
+
+.logo-boutique { display: grid; flex-shrink: 0; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--rose-pale); color: var(--bordeaux); font: var(--prix); object-fit: cover; }
+
+.apercu { overflow: hidden; }
+.apercu__banniere { display: block; width: 100%; aspect-ratio: 3; background: var(--sable-de-soie); object-fit: cover; }
+.apercu__texte { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0 16px 16px; color: var(--taupe-mineral); text-align: center; overflow-wrap: anywhere; }
+.apercu .logo-boutique { width: 72px; height: 72px; margin-top: -36px; border: 3px solid var(--blanc); }
+.apercu__nom { color: var(--obsidienne-prune); font: 600 18px/26px "Poppins", sans-serif; }
+.apercu__categories { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 4px; }
+.apercu__categories li { padding: 3px 10px; border-radius: 999px; background: var(--sable-de-soie); color: var(--obsidienne-prune); font: var(--legende); }
+.apercu__vide { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 20px 16px; border-top: 1px solid var(--quartz-fume); color: var(--taupe-mineral); font: var(--legende); }
+
+/* ---------- Espace vendeur : en-tête et menu ---------- */
+.espace__page { display: flex; flex-direction: column; min-width: 0; min-height: 100vh; }
+.espace__menu { display: none; }
+.espace__entete { position: sticky; top: 0; z-index: 10; padding-top: env(safe-area-inset-top); border-bottom: 1px solid var(--quartz-fume); background: var(--blanc); }
+.espace__bandeau { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 var(--marge); background: var(--sable-de-soie); color: var(--taupe-mineral); font: var(--legende); white-space: nowrap; overflow: hidden; }
+.espace__bandeau strong { color: var(--bordeaux); font: var(--legende-forte); }
+.espace__barre { display: flex; align-items: center; height: 56px; padding: 0 calc(var(--marge) - 10px); }
+.espace__titre { flex: 1; font: var(--titre-3); }
+.espace__cloche::after { content: ""; position: absolute; top: 8px; right: 7px; width: 9px; height: 9px; border-radius: 50%; background: var(--ambre-solaire); }
+
+.menu-vendeur[open] { display: flex; flex-direction: column; }
+.menu-vendeur__entete { display: flex; align-items: center; justify-content: space-between; padding: 16px 12px 8px 20px; }
+.menu-vendeur .menu-vendeur__entete p { color: var(--bordeaux); font: var(--legende-forte); }
+.menu-vendeur__boutique { display: flex; align-items: center; gap: 12px; padding: 0 20px 20px; border-bottom: 1px solid var(--quartz-fume); }
+.menu-vendeur__boutique > div { min-width: 0; overflow-wrap: anywhere; }
+.menu-vendeur .menu-vendeur__boutique p { color: var(--taupe-mineral); font: var(--legende); }
+.menu-vendeur .menu-vendeur__boutique p:first-child { color: var(--obsidienne-prune); font: 600 16px/24px "Poppins", sans-serif; }
+.menu-vendeur__liens { display: flex; flex-direction: column; gap: 2px; padding: 12px; }
+.menu-vendeur__liens a, .menu-vendeur__liens button { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 48px; padding: 0 12px; border-radius: 10px; }
+.menu-vendeur__icone { flex: none; width: 22px; height: 22px; background: currentColor; -webkit-mask: var(--icone) center / contain no-repeat; mask: var(--icone) center / contain no-repeat; }
+.menu-vendeur__liens .active { background: var(--rose-pale); color: var(--bordeaux); font: var(--corps-fort); }
+.menu-vendeur__liens a > span { display: grid; place-items: center; width: 24px; height: 24px; margin-left: auto; border-radius: 50%; background: var(--ambre-solaire); color: var(--obsidienne-prune); font: var(--legende-forte); }
+.menu-vendeur__bas { margin-top: auto; border-top: 1px solid var(--quartz-fume); }
+.menu-vendeur__bas button { color: var(--bordeaux); }
+
+/* ---------- Tableau de bord ---------- */
+.tableau { display: flex; flex-direction: column; gap: 24px; max-width: 1200px; margin: 0 auto; padding: 20px var(--marge) 32px; }
+.tableau__bienvenue h1 { font: var(--titre-1); overflow-wrap: anywhere; }
+.tableau__bienvenue p { margin-top: 4px; color: var(--taupe-mineral); }
+.tableau .section__titre { margin-bottom: 12px; }
+
+.alerte { display: flex; align-items: center; gap: 12px; margin-top: -4px; padding: 16px; border-radius: 12px; background: var(--ambre-clair); }
+.alerte > div { flex: 1; min-width: 0; color: var(--ambre-texte); font: var(--legende); }
+.alerte p:first-child { color: var(--obsidienne-prune); font: var(--corps-fort); }
+
+.indicateurs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0 8px; }
+.indicateur { display: flex; flex-direction: column; gap: 6px; padding: 14px; }
+.indicateur dt { order: 3; color: var(--taupe-mineral); font: var(--legende); }
+.indicateur dd { margin: 0; }
+.indicateur__valeur { order: 2; font: 700 22px/28px "Poppins", sans-serif; white-space: nowrap; }
+.indicateur__note { display: flex; align-items: center; justify-content: space-between; order: 1; color: var(--vert); font: var(--legende-forte); }
+.indicateur__note--neutre { color: var(--taupe-mineral); }
+.tableau__exemple { color: var(--taupe-mineral); font: var(--legende); }
+
+.graphique { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 16px; }
+.graphique__barres { display: flex; gap: 10px; }
+.graphique__barres li { flex: 1; }
+.graphique button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; color: var(--taupe-mineral); font: var(--legende); }
+.graphique__piste { display: flex; align-items: flex-end; width: 24px; height: 90px; }
+.graphique__piste span { width: 100%; border-radius: 4px 4px 0 0; background: var(--rose-pale); transition: background .15s; }
+.graphique .est-meilleur { color: var(--obsidienne-prune); }
+.graphique .est-meilleur .graphique__piste span { background: var(--bordeaux); }
+.graphique button:not(.est-meilleur):is(:hover, :focus) .graphique__piste span { background: var(--bordeaux-desactive); }
+.graphique button::after {
+  content: attr(data-montant);
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  z-index: 1;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--obsidienne-prune);
+  color: var(--blanc);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.graphique li:first-child button::after { left: 0; transform: none; }
+.graphique li:last-child button::after { right: 0; left: auto; transform: none; }
+.graphique button:is(:hover, :focus)::after { opacity: 1; }
+.graphique figcaption { color: var(--taupe-mineral); font: var(--legende); }
+
+.raccourcis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.raccourcis a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; height: 100%; min-height: 94px; padding: 14px 6px; border-radius: 12px; background: var(--sable-de-soie); font: var(--legende-forte); text-align: center; }
+.raccourcis span { display: grid; place-items: center; width: 22px; height: 22px; }
+
+.stock { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 16px; }
+.stock > img { border-radius: 8px; object-fit: cover; }
+.stock > div { flex: 1; min-width: 80px; color: var(--ambre-texte); font: var(--legende); }
+.stock p:first-child { color: var(--obsidienne-prune); font: var(--corps-fort); }
+
+/* ---------- Mes produits ---------- */
+.badge--en-ligne { background: var(--vert-clair); color: var(--vert); }
+.badge--rupture { background: var(--rose-pale); color: var(--bordeaux); }
+.badge--brouillon { background: var(--sable-de-soie); color: var(--taupe-mineral); }
+
+.message { margin: 16px var(--marge) 0; padding: 10px 14px; border-radius: 10px; background: var(--vert-clair); color: var(--vert); font: var(--corps-fort); overflow-wrap: anywhere; }
+.mes-produits__outils { padding: 16px var(--marge) 0; }
+.champ-recherche--sobre { padding: 0 14px; border: 1px solid var(--quartz-fume); }
+.mes-produits__exemple { padding: 0 var(--marge) 24px; color: var(--taupe-mineral); font: var(--legende); }
+.mes-produits__exemple button { color: var(--bordeaux); font: var(--legende-forte); text-decoration: underline; }
+
+.lignes-produits { display: grid; gap: 10px; padding: 16px var(--marge) 24px; }
+.ligne-produit { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--quartz-fume); border-radius: 12px; background: var(--blanc); }
+.ligne-produit > :first-child { flex-shrink: 0; width: 64px; height: 64px; border-radius: 8px; object-fit: cover; }
+.ligne-produit__sans-photo { display: grid; place-items: center; background: var(--sable-de-soie); }
+.ligne-produit__texte { display: flex; flex: 1; flex-direction: column; gap: 4px; min-width: 0; }
+.ligne-produit__nom { font: var(--corps-fort); overflow-wrap: anywhere; }
+/* Toute la ligne ouvre le produit */
+.ligne-produit__nom a::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
+.ligne-produit__nom a:focus-visible { outline: none; }
+.ligne-produit__nom a:focus-visible::after { outline: 2px solid var(--bordeaux); outline-offset: -2px; }
+.ligne-produit__categorie { display: none; color: var(--taupe-mineral); }
+.ligne-produit__prix { color: var(--bordeaux); font: var(--corps-fort); }
+.ligne-produit__etat { display: flex; align-items: center; gap: 8px; color: var(--taupe-mineral); font: var(--legende); }
+
+/* ---------- Ajouter ou modifier un produit ---------- */
+.produit-vendeur section { display: flex; flex-direction: column; gap: 14px; padding: 20px var(--marge) 4px; }
+.produit-vendeur section:first-child { gap: 12px; }
+.produit-vendeur h2 { font: var(--titre-3); }
+.produit-vendeur .panneau__contenu > p { color: var(--taupe-mineral); overflow-wrap: anywhere; }
+.produit-vendeur__conseil { color: var(--taupe-mineral); font: var(--legende); }
+.produit-vendeur__paire { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.produit-vendeur__resume { display: flex; flex-direction: column; gap: 16px; padding: 20px var(--marge) 24px; }
+.produit-vendeur__supprimer { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; color: var(--bordeaux); font: var(--corps-fort); }
+
+.vignettes { display: flex; flex-wrap: wrap; gap: 10px; }
+.vignettes > li { position: relative; }
+.vignettes > li > img { width: 80px; height: 80px; border-radius: 10px; object-fit: cover; }
+.vignettes > li > button { position: absolute; top: 4px; right: 4px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--blanc); }
+.vignettes > li > button::after { content: ""; position: absolute; inset: -4px -4px -14px -14px; }
+.depot--vignette { width: 80px; min-height: 80px; padding: 0; border-radius: 10px; color: var(--bordeaux); font: var(--legende-forte); }
+.vignettes .erreur { white-space: nowrap; }
+.puce--saisie { width: 120px; color: inherit; }
+.champ .puce--saisie { width: 120px; height: 36px; padding: 0 16px; border-radius: 999px; }
+
+.gain { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 16px; border-radius: 12px; background: var(--sable-de-soie); }
+.gain div { display: flex; justify-content: space-between; gap: 12px; }
+.gain dt { color: var(--taupe-mineral); }
+.gain dd { margin: 0; white-space: nowrap; }
+.gain .gain__net > * { color: var(--obsidienne-prune); font: var(--corps-fort); }
+.gain .gain__net dd { color: var(--vert); }
+
+/* ---------- Produit publié ---------- */
+.publie__contenu { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 48px var(--marge) 24px; }
+.publie__picto { display: grid; place-items: center; width: 104px; height: 104px; border-radius: 50%; background: var(--vert-clair); }
+.publie h1 { font: var(--titre-1); text-align: center; }
+.publie__texte { color: var(--taupe-mineral); text-align: center; }
+.publie__produit { display: flex; align-items: center; gap: 14px; width: 100%; margin-top: 10px; padding: 16px; font: var(--corps-fort); }
+.publie__produit img { border-radius: 10px; object-fit: cover; }
+.publie__produit > div { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
+.publie__prix { color: var(--bordeaux); font: var(--prix); }
+.publie .encadre { width: 100%; margin-top: 10px; }
+.publie__actions { display: flex; flex-direction: column; gap: 10px; padding: 12px 16px 28px; border-top: 1px solid var(--quartz-fume); background: var(--blanc); }
+
+/* ---------- Commandes reçues ---------- */
+.badge--nouvelle { background: var(--rose-pale); color: var(--bordeaux); }
+.badge--refusee { background: var(--sable-de-soie); color: var(--taupe-mineral); }
+
+.mes-commandes .commandes { padding: 16px var(--marge) 24px; }
+.carte-commande--vendeur .carte-commande__haut { align-items: center; }
+.carte-commande--vendeur .bouton { flex-shrink: 0; padding: 0 clamp(8px, 4vw - 4px, 16px); white-space: nowrap; }
+.reference { white-space: nowrap; }
+.carte-commande__cliente { display: flex; align-items: center; gap: 6px; color: var(--taupe-mineral); font: var(--legende); }
+.mes-commandes .note-exemple { padding: 0 var(--marge) 24px; }
+.note-exemple { color: var(--taupe-mineral); font: var(--legende); }
+.note-exemple button { color: var(--bordeaux); font: var(--legende-forte); text-decoration: underline; }
+
+.commande-vendeur__statut { display: flex; flex-direction: column; gap: 8px; margin: 16px var(--marge) 0; padding: 16px; color: var(--taupe-mineral); }
+.commande-vendeur__statut > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.commande-vendeur__delai { display: flex; align-items: center; gap: 6px; color: var(--ambre-texte); font: var(--corps-fort); }
+.cliente { display: flex; align-items: center; gap: 12px; padding: 16px; color: var(--taupe-mineral); font: var(--legende); }
+.cliente > span { display: grid; flex-shrink: 0; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--ambre-clair); color: var(--ambre-texte); font: var(--corps-fort); }
+.cliente p:first-child { color: var(--obsidienne-prune); font: var(--corps-fort); }
+.montants .montants__net dd { color: var(--vert); }
+.commande-vendeur__regles { padding-bottom: 24px; }
+.commande-vendeur__detail { display: flex; align-items: center; align-self: center; min-height: 44px; margin-bottom: -12px; color: var(--bordeaux); font: var(--corps-fort); }
+.commande-vendeur__fin { padding: 12px 16px 28px; border-top: 1px solid var(--quartz-fume); background: var(--blanc); }
+.panneau--texte p:not(.erreur) { color: var(--taupe-mineral); }
+
+.commande-vendeur__confirmee { display: flex; align-items: center; gap: 10px; margin: 16px var(--marge) 0; padding: 12px 16px; border-radius: 12px; background: var(--vert-clair); color: var(--vert); font: var(--corps-fort); }
+.commande-vendeur__consigne { color: var(--taupe-mineral); }
+.taches { padding: 10px 16px; }
+.taches__compte { color: var(--bordeaux); font: var(--corps-fort); }
+.taches li + li { margin-top: 2px; }
+.taches label { display: flex; align-items: center; gap: 12px; padding: 6px 0; cursor: pointer; }
+.taches input { appearance: none; flex-shrink: 0; width: 22px; height: 22px; margin: 0; border: 1.5px solid var(--quartz-fume); border-radius: 6px; background: var(--blanc); cursor: pointer; }
+.taches input:checked { border-color: var(--vert); background: var(--vert) url("/assets/icons/coche-14.svg") center no-repeat; }
+.taches input:checked + span { color: var(--taupe-mineral); text-decoration: line-through; }
+.option--creneau .option__texte { gap: 2px; }
+.option--creneau:has(:checked) { box-shadow: inset 0 0 0 .5px var(--bordeaux); }
+
+.a-venir { display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: 12px; background: var(--sable-de-soie); color: var(--taupe-mineral); font: var(--legende); }
+.a-venir > div { display: flex; flex-direction: column; gap: 2px; }
+.a-venir p:first-child { color: var(--obsidienne-prune); font: var(--corps-fort); }
+
+/* ---------- Mes ventes ---------- */
+.ventes { display: flex; flex-direction: column; padding: 20px var(--marge) 24px; }
+.ventes__solde { display: flex; flex-direction: column; gap: 6px; padding: 20px 16px; border-radius: 12px; background: var(--sable-de-soie); }
+.ventes__etiquette { color: var(--taupe-mineral); font: var(--legende-forte); }
+.ventes__montant { color: var(--bordeaux); font: var(--titre-1); }
+.ventes__attente { color: var(--taupe-mineral); font: var(--legende); }
+.ventes__message { margin-top: 6px; color: var(--vert); font: var(--legende-forte); }
+.ventes__recap .puces { margin: 24px calc(-1 * var(--marge)) 14px; padding: 0 var(--marge); }
+.ventes h2 { font: var(--titre-3); }
+.ventes__recap h2 { margin-bottom: 12px; }
+.ventes__historique { display: flex; flex-direction: column; gap: 12px; padding-top: 24px; }
+
+.operations { padding: 4px 16px; }
+.operations li { display: flex; align-items: center; gap: 12px; padding: 12px 0; }
+.operations li + li { border-top: 1px solid var(--quartz-fume); }
+.operations li > div { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; color: var(--taupe-mineral); font: var(--legende); }
+.operations li > div > p:first-child { color: var(--obsidienne-prune); font: var(--corps-fort); }
+.operation__picto { display: grid; flex-shrink: 0; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--sable-de-soie); }
+.operation--vente .operation__picto { background: var(--vert-clair); }
+.operation__montant { font: var(--corps-fort); white-space: nowrap; }
+.operation--vente .operation__montant { color: var(--vert); }
+
+/* ---------- Mobile seulement ---------- */
+@media (max-width: 767.98px) {
+  .espace:has(.entete-retour) .espace__entete { display: none; }
+  .espace:has(.barre-fixe) .pied { padding-bottom: 133px; }
+  /* Ces écrans n'ont pas de pied de page dans la maquette */
+  .page:has(.sans-pied) .pied { display: none; }
+}
+
+/* ---------- Tablette ---------- */
+@media (min-width: 768px) {
+  :root { --titre-1: 700 28px/36px "Poppins", sans-serif; }
+
+  .page:has(.vendre) .entete-retour { display: none; }
+  .vendre__accroche { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 32px; padding: 40px var(--bord); }
+  .vendre__photo { order: 2; height: 360px; }
+  .vendre__texte .barre-fixe { width: 100%; max-width: 320px; margin-top: 8px; }
+  .vendre__etapes { padding-top: 40px; }
+  .vendre__etapes h2 { margin-bottom: 20px; }
+  .vendre__etapes ol { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .vendre__etapes li { align-items: flex-start; padding: 20px; border: 1px solid var(--quartz-fume); border-radius: 12px; background: var(--blanc); }
+  .vendre__conditions { padding: 24px var(--bord) 56px; }
+  .vendre__conditions .encadre { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 20px 24px; }
+
+  .verification { padding: 0; }
+  .compte--vendeur .compte__photo { object-position: 50% 55%; }
+
+  .assistant { max-width: 704px; margin: 0 auto; padding: 24px 32px 56px; }
+  .assistant__formulaire { gap: 20px; padding: 32px; border: 1px solid var(--quartz-fume); border-radius: 20px; background: var(--blanc); box-shadow: 0 8px 32px #110e140f; }
+  .assistant__paire { grid-template-columns: 1fr 1fr; }
+  .page:has(.assistant) .entete-retour { display: none; }
+  .barre-fixe--duo { justify-content: flex-end; }
+  .barre-fixe--duo .bouton:last-child { flex: none; width: 240px; }
+
+  .pied--vendeur { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 24px 32px; }
+  .pied--vendeur .pied__liens .pied__ligne { justify-content: flex-start; gap: 4px; padding: 0; border: 0; }
+
+  .tableau { gap: 32px; padding-top: 32px; padding-bottom: 48px; }
+  .alerte { margin: 0; padding: 16px 20px; }
+  .indicateurs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+  .tableau .section__titre h2 { font-size: 18px; }
+  .graphique { padding: 24px 20px 16px; }
+  .graphique__piste { width: 32px; height: 160px; }
+}
+
+/* ---------- Mes produits, tablette et plus ---------- */
+@media (min-width: 768px) {
+  .mes-produits, .produit-vendeur { max-width: 1200px; margin: 0 auto; padding: 24px var(--marge) 48px; }
+  .message { margin: 0 0 20px; }
+  .mes-produits__outils { display: flex; justify-content: space-between; gap: 16px; padding: 0; }
+  .mes-produits__outils .champ-recherche { max-width: 420px; }
+  .mes-produits__outils .bouton { width: auto; height: 44px; padding: 0 20px; }
+  .mes-produits .puces--defilement { padding: 20px 0 0; }
+  .mes-produits__exemple { padding: 0; }
+  .lignes-produits { grid-template-columns: 1fr 1fr; gap: 16px; padding: 20px 0 16px; }
+
+  .produit-vendeur .entete-retour, .publie .entete-retour { padding: 0 0 20px; }
+  .produit-vendeur .bouton-retour { margin-left: -10px; }
+  .produit-vendeur section { gap: 18px; padding: 24px; border: 1px solid var(--quartz-fume); border-radius: 16px; background: var(--blanc); }
+  .produit-vendeur__saisie { display: flex; flex-direction: column; gap: 20px; }
+  .produit-vendeur__resume { padding: 20px 0 0; }
+  .vignettes > li > img { width: 96px; height: 96px; }
+  .depot--vignette { width: 96px; min-height: 96px; }
+
+  .publie { max-width: 592px; margin: 0 auto; padding: 0 16px 48px; }
+  .publie .entete-retour { display: none; }
+  .publie__contenu { padding: 48px 0 24px; }
+  .publie__actions { padding: 0; border: 0; background: none; }
+}
+
+/* ---------- Commandes reçues et ventes, tablette et plus ---------- */
+@media (min-width: 768px) {
+  .mes-commandes, .ventes { max-width: 1200px; margin: 0 auto; padding: 24px var(--marge) 48px; }
+  .mes-commandes .puces--defilement { padding: 0; }
+  .mes-commandes .commandes { padding: 20px 0 16px; }
+  .mes-commandes .note-exemple { padding: 0; }
+
+  .commande-vendeur { max-width: 1200px; margin: 0 auto; }
+  .commande-vendeur .commande__choix > :first-child { margin: 0; }
+  .commande-vendeur__fin { padding: 0; border: 0; background: none; }
+  .commande-vendeur__detail { margin-bottom: 0; }
+  .commande-vendeur__delai { font-size: 15px; }
+
+  .ventes__solde { display: grid; grid-template-columns: 1fr auto; column-gap: 24px; padding: 24px; }
+  .ventes__solde > :not(.bouton) { grid-column: 1; }
+  .ventes__solde .bouton { grid-column: 2; grid-row: 1 / 4; align-self: center; width: 240px; }
+  .ventes__recap .puces { margin: 32px 0 20px; padding: 0; }
+  .ventes__historique { padding-top: 32px; }
+}
+
+/* Tablette : actions et stock côte à côte */
+@media (min-width: 768px) and (max-width: 1279.98px) {
+  .tableau { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+  .tableau > :not(.tableau__actions, .tableau__stock) { grid-column: 1 / -1; }
+}
+
+/* ---------- Ordinateur ---------- */
+@media (min-width: 1024px) {
+  .vendre__accroche { gap: 64px; padding-top: 56px; padding-bottom: 56px; }
+  .vendre__photo { height: 440px; }
+  .vendre__texte { gap: 18px; font-size: 16px; line-height: 26px; }
+  .vendre__texte h1 { font-size: 40px; line-height: 50px; }
+  .vendre__etapes ol { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .vendre__etapes li { flex-direction: column; }
+
+  /* Formulaire à gauche, aperçu ou conseils à droite */
+  .assistant { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 32px; align-items: start; max-width: 1144px; padding-top: 40px; }
+  .assistant__aide { position: sticky; top: 112px; display: block; }
+  .assistant__aide h2 { margin-bottom: 12px; font: 600 16px/24px "Poppins", sans-serif; }
+  .assistant__apercevoir { display: none; }
+
+  /* Le menu du vendeur reste affiché à gauche */
+  .espace { display: grid; grid-template-columns: 264px minmax(0, 1fr); }
+  .espace__menu { position: sticky; top: 0; display: flex; flex-direction: column; height: 100vh; border-right: 1px solid var(--quartz-fume); background: var(--blanc); overflow-y: auto; }
+  .espace__logo { align-self: flex-start; padding: 20px 20px 24px; }
+  .espace__bandeau, .espace__ouvrir { display: none; }
+  .espace__barre { height: 72px; padding: 0 22px 0 32px; }
+  .menu-vendeur__liens a, .menu-vendeur__liens button { min-height: 44px; }
+
+  /* Les produits deviennent un tableau : une ligne par produit */
+  .lignes-produits { display: block; margin: 20px 0 16px; padding: 0; border: 1px solid var(--quartz-fume); border-radius: 16px; background: var(--blanc); overflow: hidden; }
+  .ligne-produit { gap: 16px; padding: 12px 20px 12px 16px; border: 0; border-radius: 0; background: none; }
+  .ligne-produit + .ligne-produit { border-top: 1px solid var(--quartz-fume); }
+  .ligne-produit > :first-child { width: 56px; height: 56px; }
+  .ligne-produit__texte { display: grid; grid-template-columns: minmax(0, 1fr) 110px 180px; align-items: center; gap: 16px; }
+  .ligne-produit__etat .badge { min-width: 92px; text-align: center; }
+
+  /* Saisie à gauche, gain et boutons à droite */
+  .produit-vendeur__formulaire { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+  .produit-vendeur__resume { position: sticky; top: 96px; padding: 0; }
+  .produit-vendeur__resume .barre-fixe { flex-direction: column-reverse; }
+  .produit-vendeur__resume .barre-fixe .bouton { flex: none; width: 100%; }
+
+  /* À côté du menu, la colonne de droite se resserre */
+  .commande-vendeur .commande { grid-template-columns: minmax(0, 1fr) 300px; }
+  .commande-vendeur .barre-fixe--duo { flex-direction: column-reverse; gap: 10px; }
+  .commande-vendeur .barre-fixe--duo .bouton { flex: none; width: 100%; }
+}
+
+@media (min-width: 1280px) {
+  .commande-vendeur .commande { grid-template-columns: minmax(0, 1fr) 380px; }
+  .mes-commandes .commandes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  /* Récapitulatif et historique à gauche, solde toujours visible à droite */
+  .ventes { display: grid; grid-template-columns: minmax(0, 1fr) 380px; grid-template-rows: auto 1fr; column-gap: 24px; align-items: start; }
+  .ventes__recap, .ventes__historique { grid-column: 1; }
+  .ventes__recap .puces { margin-top: 0; }
+  .ventes__solde { position: sticky; top: 96px; display: flex; grid-column: 2; grid-row: 1 / 3; }
+  .ventes__solde .bouton { align-self: stretch; width: 100%; margin-top: 10px; }
+
+  /* Sans nouvelle commande, l'alerte disparaît : les ventes remontent d'une ligne */
+  .tableau:not(:has(.alerte)) { grid-template-rows: repeat(3, auto) 1fr; }
+  .tableau:not(:has(.alerte)) .tableau__ventes { grid-row: 3 / 5; }
+  /* Ventes sur deux tiers, actions et stock empilés à droite */
+  .tableau { display: grid; grid-template-columns: minmax(0, 1fr) 380px; grid-template-rows: repeat(4, auto) 1fr; align-items: start; }
+  .tableau > * { grid-column: 1 / -1; }
+  .tableau__ventes { grid-column: 1; grid-row: 4 / 6; }
+  .tableau__actions, .tableau__stock { grid-column: 2; }
+  .graphique__piste { width: 40px; height: 200px; }
+  .ligne-produit__texte { grid-template-columns: minmax(0, 1fr) 120px 110px 180px; }
+  .ligne-produit__categorie { display: block; }
+}
+
+@media (hover: hover) {
+  .depot:hover, .menu-vendeur__liens a:not(.active):hover, .menu-vendeur__liens button:hover { background: var(--sable-de-soie); }
+  .depot:hover { border-color: var(--bordeaux-desactive); }
+  .raccourcis a:hover { background: var(--rose-pale); }
+  .ligne-produit:hover { border-color: var(--bordeaux-desactive); }
+  .produit-vendeur__supprimer:hover { text-decoration: underline; }
+  .photo-ronde:hover strong, .vendre__connexion a:hover, .verification__lien:hover { text-decoration: underline; }
+}

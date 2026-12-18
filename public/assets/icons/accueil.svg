@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="fluent-mdl2:home">
+<g id="Vector">
+<use xlink:href="#stroke0_0_730" fill="#6F2232"/>
+<mask id="stroke1_0_730" fill="white">
+<use xlink:href="#stroke0_0_730"/>
+</mask>
+<path d="M11 1.77246L21.1084 11.8916L20.1416 12.8584L19.25 11.9775V20.625H12.375V13.75H9.625V20.625H2.75V11.9775L1.8584 12.8584L0.891602 11.8916L11 1.77246ZM17.875 19.25V10.6025L11 3.72754L4.125 10.6025V19.25H8.25V12.375H13.75V19.25H17.875Z" stroke-width="0.0143229" stroke="#6F2232" mask="url(#stroke1_0_730)"/>
+</g>
+</g>
+<defs>
+<path id="stroke0_0_730" d="M11 1.77246L21.1084 11.8916L20.1416 12.8584L19.25 11.9775V20.625H12.375V13.75H9.625V20.625H2.75V11.9775L1.8584 12.8584L0.891602 11.8916L11 1.77246ZM17.875 19.25V10.6025L11 3.72754L4.125 10.6025V19.25H8.25V12.375H13.75V19.25H17.875Z"/>
+</defs>
+</svg>
