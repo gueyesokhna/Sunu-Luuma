@@ -11,6 +11,7 @@ import "./vendeur.css";
 import "./boutique.css";
 import "./compte.css";
 import "./remise.css";
+import "./admin.css";
 
 // Les photos des produits sont passées de .png à .jpg : on corrige les commandes et produits déjà
 // enregistrés dans ce navigateur. À retirer quand les données viendront du serveur.

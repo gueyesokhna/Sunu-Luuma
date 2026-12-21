@@ -1,11 +1,30 @@
 import { useEffect } from "react";
 import { Link, Outlet, Route, Routes, useLocation, useNavigationType } from "react-router";
 import { ActiviteProvider } from "./ActiviteContext.jsx";
+import { AdminProvider } from "./AdminContext.jsx";
+import CadreAdmin from "./components/CadreAdmin.jsx";
+import EspaceAdmin from "./components/EspaceAdmin.jsx";
 import { useCompte } from "./CompteContext.jsx";
 import Entete from "./components/Entete.jsx";
 import EspaceVendeur from "./components/EspaceVendeur.jsx";
 import PiedDePage from "./components/PiedDePage.jsx";
 import Protege from "./components/Protege.jsx";
+import CommandesAdmin from "./pages/admin/CommandesAdmin.jsx";
+import { CodeReinitialisationAdmin, MotDePasseModifieAdmin, MotDePasseOublieAdmin, NouveauMotDePasseAdmin } from "./pages/admin/ReinitialisationAdmin.jsx";
+import BoutiqueAdmin from "./pages/admin/BoutiqueAdmin.jsx";
+import ConnexionAdmin from "./pages/admin/ConnexionAdmin.jsx";
+import DetailCommandeAdmin from "./pages/admin/DetailCommandeAdmin.jsx";
+import DossierVendeuseAdmin from "./pages/admin/DossierVendeuseAdmin.jsx";
+import ProduitsAdmin from "./pages/admin/ProduitsAdmin.jsx";
+import QuestionsAdmin from "./pages/admin/QuestionsAdmin.jsx";
+import PaiementsAdmin from "./pages/admin/PaiementsAdmin.jsx";
+import SupportAdmin from "./pages/admin/SupportAdmin.jsx";
+import ParametresAdmin from "./pages/admin/ParametresAdmin.jsx";
+import NotificationsAdmin from "./pages/admin/NotificationsAdmin.jsx";
+import RetoursAdmin from "./pages/admin/RetoursAdmin.jsx";
+import TableauDeBordAdmin from "./pages/admin/TableauDeBordAdmin.jsx";
+import VendeusesAdmin from "./pages/admin/VendeusesAdmin.jsx";
+import VerificationAdmin from "./pages/admin/VerificationAdmin.jsx";
 import Accueil from "./pages/Accueil.jsx";
 import Aide from "./pages/Aide.jsx";
 import Bientot from "./pages/Bientot.jsx";
@@ -148,6 +167,40 @@ export default function App() {
         <Route element={<Protege autorise={Boolean(vendeur)} connexion="/vendeur/connexion" />}>
           <Route path="/vendeur/creation/profil" element={<ProfilVendeur />} />
           <Route path="/vendeur/creation/boutique" element={<CreationBoutique />} />
+        </Route>
+      </Route>
+
+      {/* Administration : ni en-tête ni pied de page du site. */}
+      <Route path="/admin" element={<AdminProvider><Outlet /></AdminProvider>}>
+        <Route path="connexion" element={<ConnexionAdmin />} />
+        <Route path="verification" element={<VerificationAdmin />} />
+        <Route path="mot-de-passe-oublie" element={<MotDePasseOublieAdmin />} />
+        <Route path="mot-de-passe-oublie/code" element={<CodeReinitialisationAdmin />} />
+        <Route path="mot-de-passe-oublie/nouveau" element={<NouveauMotDePasseAdmin />} />
+        <Route path="mot-de-passe-oublie/termine" element={<MotDePasseModifieAdmin />} />
+        <Route element={<EspaceAdmin />}>
+          <Route index element={<TableauDeBordAdmin />} />
+          <Route path="vendeuses" element={<VendeusesAdmin />} />
+          <Route path="vendeuses/:id" element={<DossierVendeuseAdmin />} />
+          <Route path="boutiques/:id" element={<BoutiqueAdmin />} />
+          <Route path="produits" element={<ProduitsAdmin />} />
+          <Route path="commandes" element={<CommandesAdmin />} />
+          <Route path="commandes/:numero" element={<DetailCommandeAdmin />} />
+          <Route path="questions" element={<QuestionsAdmin />} />
+          <Route path="retours" element={<RetoursAdmin />} />
+          <Route path="paiements" element={<PaiementsAdmin />} />
+          <Route path="support" element={<SupportAdmin />} />
+          <Route path="parametres" element={<ParametresAdmin />} />
+          <Route path="notifications" element={<NotificationsAdmin />} />
+          {/* Ajouter ici une route par écran admin intégré. */}
+          <Route
+            path="*"
+            element={(
+              <Bientot texte="Cet écran de l'administration est en cours d'intégration. Retrouvez l'activité sur le tableau de bord.">
+                <Link className="bouton" to="/admin">Retour au tableau de bord</Link>
+              </Bientot>
+            )}
+          />
         </Route>
       </Route>
 
