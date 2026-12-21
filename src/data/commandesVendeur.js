@@ -23,7 +23,7 @@ const ARTICLES = {
 };
 
 const article = (id, quantite = 1) => ({
-  id, quantite, ...ARTICLES[id], image: `/assets/images/produit-${ARTICLES[id].image}.png`,
+  id, quantite, ...ARTICLES[id], image: `/assets/images/produit-${ARTICLES[id].image}.jpg`,
 });
 
 /** Les dates partent de maintenant, pour que l'exemple reste crédible. */

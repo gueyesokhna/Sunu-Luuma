@@ -50,7 +50,7 @@ export default function Connexion() {
           etiquette="Mot de passe" name="motDePasse" type="password" autoComplete="current-password"
           placeholder="Votre mot de passe"
         />
-        <Link className="compte__oublie" to="/mot-de-passe-oublie">Mot de passe oublié ?</Link>
+        <Link className="compte__oublie" to="/mot-de-passe-oublie" state={state}>Mot de passe oublié ?</Link>
         {erreurs.general && <p className="erreur" role="alert">{erreurs.general}</p>}
         <button className="bouton bouton--grand" type="submit" disabled={envoi}>Se connecter</button>
         <p className="compte__lien">

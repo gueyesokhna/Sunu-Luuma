@@ -1,4 +1,8 @@
 // Produits de démonstration (textes de la maquette), à remplacer plus tard par ceux du serveur.
+import ACCESSOIRES from "./produits/accessoires.js";
+import MODE from "./produits/mode.js";
+import VOILES from "./produits/voiles.js";
+
 const ORIGINAUX = {
   question: "Les produits sont-ils originaux ?",
   reponse: "Oui, tous nos produits sont authentiques et vérifiés avant l'envoi.",
@@ -47,6 +51,42 @@ const LISTE = [
     note: "4,7", avis: "145", stock: 4,
     description: "Gel douche, lait corporel et savon parfumés à la fleur d'oranger. Idéal à offrir.",
     questions: [{ question: "Le coffret est-il emballé pour un cadeau ?", reponse: "Oui, il est livré dans une boîte prête à offrir." }],
+  },
+  {
+    id: "voiles-pashmina", nom: "Voiles Pashmina", boutique: "Anita Hijab", prix: 2000, rayon: "voiles", types: ["pashmina"],
+    note: "4,8", avis: "690", stock: 40, motsCles: "noir beige bordeaux rose poudré gris",
+    description: "Voile pashmina doux et léger, 180 × 70 cm. Il tient bien sans glisser. Plusieurs couleurs disponibles.",
+    questions: [{ question: "Quelles couleurs sont disponibles ?", reponse: "Noir, beige, bordeaux, rose poudré et gris. Indiquez la couleur à la commande." }],
+  },
+  {
+    id: "sac", nom: "Sac tendance", boutique: "VIP Store", prix: 3500, rayon: "accessoires", types: ["sacs"],
+    note: "4,4", avis: "230", stock: 10,
+    description: "Sac à main en simili cuir avec bandoulière amovible. Le bon format pour le quotidien.",
+    questions: [{ question: "Quelles sont les dimensions ?", reponse: "30 × 22 × 12 cm : il contient un téléphone, un portefeuille et une trousse." }],
+  },
+  {
+    id: "bijoux", nom: "Bijoux inoxydables", boutique: "Boutique Prestige", prix: 8000, rayon: "accessoires", types: ["bijoux"],
+    note: "4,8", avis: "320", stock: 15,
+    description: "Parure en acier inoxydable doré : collier, bracelet et boucles d'oreilles. Ne noircit pas et résiste à l'eau.",
+    questions: [{ question: "Les bijoux noircissent-ils avec le temps ?", reponse: "Non, l'acier inoxydable ne noircit pas et supporte le contact de l'eau." }],
+  },
+  {
+    id: "chaussures", nom: "Chaussures tendance", boutique: "Beauty Shop", prix: 9000, rayon: "mode", types: ["chaussures"],
+    note: "4,6", avis: "188", stock: 9,
+    description: "Chaussures femme légères et confortables, semelle antidérapante. Pointures du 36 au 41.",
+    questions: [{ question: "Quelles pointures sont disponibles ?", reponse: "Du 36 au 41. Précisez votre pointure au moment de la commande." }],
+  },
+  {
+    id: "ensemble", nom: "Ensemble pantalon et chemise", boutique: "Beauty Shop", prix: 11000, rayon: "mode", types: ["ensembles"],
+    note: "4,7", avis: "96", stock: 7,
+    description: "Ensemble haut et pantalon en tissu fluide, coupe ample. Tailles S à XL.",
+    questions: [{ question: "Le tissu est-il épais ?", reponse: "Il est léger et fluide, agréable par temps chaud." }],
+  },
+  {
+    id: "sandales", nom: "Sandales Hermès", boutique: "VIP Store", prix: 10000, rayon: "mode", types: ["chaussures", "sandales"],
+    note: "4,5", avis: "140", stock: 5,
+    description: "Sandales plates en cuir, bride large et semelle confortable. Pointures du 36 au 41.",
+    questions: [{ question: "Taillent-elles grand ?", reponse: "Elles taillent normalement : prenez votre pointure habituelle." }],
   },
   {
     id: "gel-nettoyant", nom: "Gel nettoyant et sérum visage", boutique: "Belle peau", prix: 16000, rayon: "soins", types: ["visage"],
@@ -138,35 +178,14 @@ const LISTE = [
     description: "Parfum aux notes boisées d'oud, en flacon, pour une senteur intense et durable.",
     questions: [TYPES_DE_PEAU],
   },
-  {
-    id: "voiles-pashmina", nom: "Voiles Pashmina", boutique: "Anita Hijab", prix: 2000, rayon: "voiles", types: [],
-    note: "4,8", avis: "690", stock: 40, motsCles: "noir beige bordeaux rose poudré gris",
-    description: "Voile pashmina doux et léger, 180 × 70 cm. Il tient bien sans glisser. Plusieurs couleurs disponibles.",
-    questions: [{ question: "Quelles couleurs sont disponibles ?", reponse: "Noir, beige, bordeaux, rose poudré et gris. Indiquez la couleur à la commande." }],
-  },
-  {
-    id: "sac", nom: "Sac tendance", boutique: "VIP Store", prix: 3500, rayon: "accessoires", types: [],
-    note: "4,4", avis: "230", stock: 10,
-    description: "Sac à main en simili cuir avec bandoulière amovible. Le bon format pour le quotidien.",
-    questions: [{ question: "Quelles sont les dimensions ?", reponse: "30 × 22 × 12 cm : il contient un téléphone, un portefeuille et une trousse." }],
-  },
-  {
-    id: "bijoux", nom: "Bijoux inoxydables", boutique: "Boutique Prestige", prix: 8000, rayon: "accessoires", types: [],
-    note: "4,8", avis: "320", stock: 15,
-    description: "Parure en acier inoxydable doré : collier, bracelet et boucles d'oreilles. Ne noircit pas et résiste à l'eau.",
-    questions: [{ question: "Les bijoux noircissent-ils avec le temps ?", reponse: "Non, l'acier inoxydable ne noircit pas et supporte le contact de l'eau." }],
-  },
-  {
-    id: "chaussures", nom: "Chaussures tendance", boutique: "Beauty Shop", prix: 9000, rayon: "mode", types: [],
-    note: "4,6", avis: "188", stock: 9,
-    description: "Chaussures femme légères et confortables, semelle antidérapante. Pointures du 36 au 41.",
-    questions: [{ question: "Quelles pointures sont disponibles ?", reponse: "Du 36 au 41. Précisez votre pointure au moment de la commande." }],
-  },
+  ...VOILES,
+  ...ACCESSOIRES,
+  ...MODE,
 ];
 
 export const PRODUITS = LISTE.map((produit) => ({
   ...produit,
-  image: `/assets/images/produit-${produit.id}.png`,
+  image: `/assets/images/produit-${produit.id}.jpg`,
   questions: [...produit.questions, ORIGINAUX],
 }));
 

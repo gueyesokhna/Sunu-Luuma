@@ -35,7 +35,7 @@ export default function InscriptionVendeur() {
 
   return (
     <CadreCompte titre="Compte vendeur" vendeur repli="/devenir-vendeur">
-      <form className="compte__formulaire sans-pied" onSubmit={envoyer}>
+      <form className="compte__formulaire" onSubmit={envoyer}>
         <div className="compte__titre">
           <h1>Créez votre compte vendeur</h1>
           <p>Ces informations restent privées. Vos clientes ne voient que le nom de votre boutique.</p>

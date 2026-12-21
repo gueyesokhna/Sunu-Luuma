@@ -1,0 +1,63 @@
+/* Compte acheteur et mot de passe oublié : mobile d'abord (maquette Figma). */
+
+/* ---------- Mon compte ---------- */
+.mon-compte__profil { display: flex; flex-direction: column; gap: 12px; }
+.mon-compte .profil-vendeur > div { color: var(--taupe-mineral); }
+.mon-compte .profil-vendeur .profil-vendeur__nom { font: var(--titre-2); }
+.mon-compte .profil-vendeur .logo-boutique { width: 64px; height: 64px; font-size: 20px; }
+.mon-compte .profil-vendeur .bouton-icone { margin-left: -12px; }
+.mon-compte__chiffres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.mon-compte__chiffres a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 4px; border-radius: 12px; background: var(--sable-de-soie); color: var(--taupe-mineral); font: var(--legende); }
+.mon-compte__chiffres strong { color: var(--bordeaux); font: 700 22px/28px "Poppins", sans-serif; }
+.mon-compte__commande { display: flex; align-items: center; gap: 12px; padding: 16px; }
+.mon-compte__commande > div { flex: 1; min-width: 0; }
+.mon-compte__commande p:first-child { font: var(--corps-fort); }
+.mon-compte__commande p:last-child { margin-top: 2px; color: var(--taupe-mineral); font: var(--legende); }
+
+/* ---------- Mon profil ---------- */
+.mon-profil { padding-top: 24px; }
+.mon-profil__photo { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.mon-profil__photo > button { min-height: 32px; padding: 0 12px; color: var(--taupe-mineral); }
+.photo-centree { display: flex; flex-direction: column; align-items: center; gap: 8px; border-radius: 12px; color: var(--bordeaux); font: var(--corps-fort); cursor: pointer; }
+.photo-centree:has(:focus-visible) { outline: 2px solid var(--bordeaux); outline-offset: 4px; }
+.photo-centree.est-survole .logo-boutique { outline: 2px dashed var(--bordeaux); outline-offset: 2px; }
+.photo-centree .logo-boutique { width: 88px; height: 88px; background: var(--ambre-clair); color: var(--ambre-texte); font: var(--titre-2); }
+.mon-profil input:disabled { background: var(--sable-de-soie); color: var(--taupe-mineral); }
+.mon-profil__date { color: var(--taupe-mineral); font: var(--legende); }
+
+/* ---------- Mes adresses ---------- */
+.mes-adresses { padding: 16px var(--bord) 32px; }
+.mes-adresses .message { margin: 0 0 12px; }
+.mes-adresses__liste { display: grid; gap: 12px; }
+.carte-adresse { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 16px; overflow-wrap: anywhere; }
+.carte-adresse--defaut { border: 1.5px solid var(--bordeaux); }
+.carte-adresse__haut { display: flex; align-items: center; gap: 8px; min-height: 24px; }
+.carte-adresse__haut h2 { flex: 1; min-width: 0; font: var(--corps-fort); }
+.carte-adresse__telephone { color: var(--taupe-mineral); font: var(--legende); }
+/* Boutons de 42 px de haut pour le doigt ; la marge négative garde la hauteur de carte de la maquette. */
+.carte-adresse__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; margin: auto 0 -10px; border-top: 1px solid var(--quartz-fume); }
+.carte-adresse__actions button { display: flex; align-items: center; gap: 6px; min-height: 42px; font: var(--corps-fort); }
+.carte-adresse__actions button:nth-child(2) { color: var(--taupe-mineral); }
+.carte-adresse__actions button:nth-child(3) { margin-left: auto; color: var(--bordeaux); }
+.adresse__autre { display: inline-block; margin-top: 4px; padding: 4px 0; color: var(--bordeaux); font: var(--corps-fort); }
+
+/* ---------- Code de réinitialisation ---------- */
+.code--large { grid-template-columns: repeat(var(--chiffres), minmax(0, 1fr)); gap: 12px; margin-top: 0; }
+.code--large span { height: 64px; border-radius: 12px; }
+.reinitialisation .verification__renvoi { justify-content: center; gap: 8px; color: var(--taupe-mineral); }
+.reinitialisation .verification__lien { align-self: center; min-height: 24px; }
+
+@media (min-width: 768px) {
+  .mon-compte, .mon-profil { max-width: none; padding-right: var(--bord); padding-left: var(--bord); }
+  .mes-adresses { padding: 24px var(--bord) 48px; }
+  .mes-adresses__liste { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .mes-adresses .barre-fixe { margin-top: 24px; }
+  .mes-adresses .barre-fixe .bouton, .mon-profil .barre-fixe .bouton { width: auto; padding: 0 32px; }
+  .mon-profil > .message, .mon-profil__photo, .mon-profil .barre-fixe { grid-column: 1 / -1; }
+  .mon-profil__photo { justify-self: start; }
+}
+@media (min-width: 1280px) { .mes-adresses__liste { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (hover: hover) {
+  .mon-compte__chiffres a:hover { background: var(--rose-pale); }
+  .carte-adresse__actions button:hover, .photo-centree:hover span, .adresse__autre:hover, .mon-profil__photo > button:hover { text-decoration: underline; }
+}

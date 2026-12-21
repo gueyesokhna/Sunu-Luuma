@@ -4,7 +4,7 @@ import Icone from "./Icone.jsx";
  * Fenêtre par-dessus la page, ouverte avec ref.current.showModal().
  * Se ferme avec la croix, la touche Échap ou un clic à côté.
  */
-export default function Panneau({ ref, titre, className = "", children }) {
+export default function Panneau({ ref, titre, className = "", children, ...props }) {
   const fermer = () => ref.current.close();
 
   return (
@@ -12,6 +12,7 @@ export default function Panneau({ ref, titre, className = "", children }) {
       className={`panneau ${className}`}
       ref={ref}
       aria-label={titre}
+      {...props}
       onClick={(evenement) => evenement.target === evenement.currentTarget && fermer()}
     >
       <div className="panneau__contenu">

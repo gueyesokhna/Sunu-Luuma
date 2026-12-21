@@ -8,13 +8,13 @@ export const COULEURS = ["Noir", "Beige", "Bordeaux", "Kaki"];
 
 // Produits d'EXEMPLE de la maquette, montrés tant que le vendeur ne les a pas retirés.
 const EXEMPLES = [
-  { id: "cerave", nom: "Gamme CeraVe", categorie: "Soins & beauté", prix: 15000, quantite: 12, photo: "cerave.png" },
-  { id: "lip-laneige", nom: "Lip Laneige", categorie: "Soins & beauté", prix: 5000, quantite: 2, photo: "lip-laneige.png" },
-  { id: "chaussures", nom: "Chaussures tendance", categorie: "Chaussures", prix: 9000, quantite: 7, photo: "chaussures.png" },
-  { id: "ensemble", nom: "Ensemble pantalon et chemise", categorie: "Mode", prix: 11000, quantite: 0, photo: "ensemble.jpg" },
-  { id: "coffret-bain", nom: "Coffret de bain", categorie: "Soins & beauté", prix: 3000, quantite: null, photo: "coffret-bain.png", publie: false },
+  { id: "cerave", nom: "Gamme CeraVe", categorie: "Soins & beauté", prix: 15000, quantite: 12, photo: "cerave" },
+  { id: "lip-laneige", nom: "Lip Laneige", categorie: "Soins & beauté", prix: 5000, quantite: 2, photo: "lip-laneige" },
+  { id: "chaussures", nom: "Chaussures tendance", categorie: "Chaussures", prix: 9000, quantite: 7, photo: "chaussures" },
+  { id: "ensemble", nom: "Ensemble pantalon et chemise", categorie: "Mode", prix: 11000, quantite: 0, photo: "ensemble" },
+  { id: "coffret-bain", nom: "Coffret de bain", categorie: "Soins & beauté", prix: 3000, quantite: null, photo: "coffret-bain", publie: false },
 ].map(({ photo, ...produit }) => ({
-  publie: true, description: "", couleurs: [], exemple: true, ...produit, photos: [`/assets/images/produit-${photo}`],
+  publie: true, description: "", couleurs: [], exemple: true, ...produit, photos: [`/assets/images/produit-${photo}.jpg`],
 }));
 
 const lire = () => JSON.parse(localStorage.getItem(CLE) ?? "{}");

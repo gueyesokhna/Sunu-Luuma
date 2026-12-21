@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Navigate, useNavigate } from "react-router";
+import { Link, Navigate, useNavigate } from "react-router";
 import { useAchats } from "../AchatsContext.jsx";
 import { useCompte } from "../CompteContext.jsx";
 import Champ from "../components/Champ.jsx";
@@ -70,9 +70,10 @@ export default function Commande() {
               <div className="cadre adresse">
                 <Icone nom="localisation" />
                 <div>
-                  <p>{compte.nom} · Domicile</p>
+                  <p>{compte.nom} · {compte.adresse.nom}</p>
                   <p>{compte.adresse.lieu}</p>
                   <p className="adresse__telephone">{compte.adresse.telephone}</p>
+                  <Link className="adresse__autre" to="/compte/adresses">Choisir une autre adresse</Link>
                 </div>
               </div>
             )}

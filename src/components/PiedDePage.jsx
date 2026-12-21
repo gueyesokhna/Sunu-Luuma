@@ -1,9 +1,9 @@
 import { useId, useState } from "react";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
+import { HORAIRES_SUPPORT, TELEPHONE_SUPPORT } from "../data/support.js";
 import Icone from "./Icone.jsx";
 
-const TELEPHONE = <>Appel ou SMS : <a href="tel:+221338000000">+221 33 800 00 00</a></>;
-const HORAIRES = "Du lundi au samedi, de 9 h à 19 h";
+const TELEPHONE = <>Appel ou SMS : <a href={`tel:${TELEPHONE_SUPPORT.lien}`}>{TELEPHONE_SUPPORT.affiche}</a></>;
 
 const CLIENT = {
   phrase: "Commande, paiement et suivi passent uniquement par Sunu Luuma.",
@@ -23,7 +23,7 @@ const CLIENT = {
     },
     {
       titre: "Contact",
-      lignes: ["Service client Sunu Luuma", TELEPHONE, HORAIRES, "Pour une commande, passez par « Mes commandes »."],
+      lignes: ["Service client Sunu Luuma", TELEPHONE, HORAIRES_SUPPORT, "Pour une commande, passez par « Mes commandes »."],
     },
   ],
   mention: "© 2026 Sunu Luuma · Paiement 100 % sécurisé via la plateforme",
@@ -45,7 +45,7 @@ const VENDEUR = {
       titre: "Informations légales",
       lignes: ["Conditions générales vendeur", "Politique de confidentialité", "Mentions légales"],
     },
-    { titre: "Contact", lignes: ["Service vendeurs Sunu Luuma", TELEPHONE, HORAIRES] },
+    { titre: "Contact", lignes: ["Service vendeurs Sunu Luuma", TELEPHONE, HORAIRES_SUPPORT] },
   ],
   mention: "© 2026 Sunu Luuma · Espace vendeur · Commission de 10 % par vente",
 };
@@ -69,6 +69,7 @@ function Accordeon({ titre, lignes, ouvert, onBasculer }) {
 
 export default function PiedDePage({ vendeur = false }) {
   const [ouvert, setOuvert] = useState(null); // un seul accordéon ouvert à la fois
+  const { pathname } = useLocation();
   const { phrase, liens, blocs, mention } = vendeur ? VENDEUR : CLIENT;
 
   return (
@@ -79,7 +80,7 @@ export default function PiedDePage({ vendeur = false }) {
       </div>
       <div className="pied__liens">
         {liens.map(({ nom, lien }) => (
-          <Link key={lien} className="pied__ligne" to={lien}>
+          <Link key={lien} className="pied__ligne" to={lien} onClick={() => lien === pathname && window.scrollTo({ top: 0, behavior: "smooth" })}>
             {nom}<Icone nom="chevron-lien" className="pied__chevron--lien" />
           </Link>
         ))}

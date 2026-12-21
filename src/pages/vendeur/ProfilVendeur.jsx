@@ -2,12 +2,11 @@ import { useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router";
 import Champ from "../../components/Champ.jsx";
 import ChampFichier from "../../components/ChampFichier.jsx";
+import ChoixPhoto from "../../components/ChoixPhoto.jsx";
 import Encadre from "../../components/Encadre.jsx";
 import EnteteRetour from "../../components/EnteteRetour.jsx";
-import Icone from "../../components/Icone.jsx";
 import Progression from "../../components/Progression.jsx";
 import { VILLES } from "../../data/vendeur.js";
-import { reduireImage } from "../../reduireImage.js";
 import { useVendeur } from "../../VendeurContext.jsx";
 
 const RASSURANCE = [
@@ -46,17 +45,7 @@ export default function ProfilVendeur() {
             Ces informations nous permettent de vérifier votre activité et de vous verser vos gains.
           </p>
 
-          <ChampFichier
-            className="photo-ronde"
-            types={["image/jpeg", "image/png", "image/webp"]}
-            onFichier={async (fichier) => setPhoto(await reduireImage(fichier, 128, 128))}
-          >
-            <span className="photo-ronde__image">{photo ? <img src={photo} alt="" /> : <Icone nom="photo" />}</span>
-            <span>
-              <strong>{photo ? "Changer la photo" : "Ajouter une photo"}</strong>
-              Visible uniquement par Sunu Luuma
-            </span>
-          </ChampFichier>
+          <ChoixPhoto photo={photo} onPhoto={setPhoto} />
 
           <div className="assistant__paire">
             <Champ etiquette="Ville" name="ville" options={VILLES} defaultValue={profil?.ville} />

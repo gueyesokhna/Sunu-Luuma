@@ -30,7 +30,9 @@ export default function Paiement() {
   const [parametres] = useSearchParams();
   const { compte } = useCompte();
   const { articles, montants } = useAchats();
-  const [moyen, setMoyen] = useState(state?.moyen ?? MOYENS_DE_PAIEMENT[0].id);
+  const [moyen, setMoyen] = useState(
+    MOYENS_DE_PAIEMENT.some(({ id }) => id === state?.moyen) ? state.moyen : MOYENS_DE_PAIEMENT[0].id,
+  );
 
   if (!articles.length) return <Navigate to="/panier" replace />;
   if (!compte.adresse) return <Navigate to="/commande" replace />;

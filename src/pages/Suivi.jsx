@@ -5,19 +5,21 @@ import AvisDialogue from "../components/AvisDialogue.jsx";
 import Badge from "../components/Badge.jsx";
 import EnteteRetour from "../components/EnteteRetour.jsx";
 import Icone from "../components/Icone.jsx";
-import { jourCourt, jourHeure, jourLong } from "../dates.js";
+import { REMISES } from "../data/remise.js";
+import { heure, jourCourt, jourHeure, jourLong } from "../dates.js";
 import Introuvable from "./Introuvable.jsx";
 
-/** Suivi d'une commande. « J'ai reçu ma commande » ouvre aussitôt la popup d'avis. */
+/** Suivi d'une commande, jusqu'à sa remise au client contre le code QR. */
 export default function Suivi() {
   const { numero } = useParams();
-  const { commandes, confirmerReception } = useCompte();
+  const { commandes } = useCompte();
   const avis = useRef(null);
   const commande = commandes.find((c) => c.numero === numero);
 
   if (!commande) return <Introuvable texte="Cette commande n'existe pas ou appartient à un autre compte." />;
 
-  const { date, livraisonPrevue, recueLe } = commande;
+  const { date, livraisonPrevue, recueLe, remise, codeRemise } = commande;
+  const preuve = remise ? ` · ${REMISES[remise].suivi}` : "";
   const boutiques = new Intl.ListFormat("fr").format(new Set(commande.articles.map((a) => a.boutique)));
 
   // Démonstration : sans serveur, les étapes jusqu'au livreur portent l'heure de la commande.
@@ -27,8 +29,8 @@ export default function Suivi() {
     { nom: `Colis préparé par ${boutiques}`, icone: "etape-colis", etat: "faite", quand: jourHeure(date) },
     { nom: "Remis au livreur Sunu Luuma", icone: "etape-livraison", etat: recueLe ? "faite" : "active", quand: jourHeure(date) },
     recueLe
-      ? { nom: "Livré", icone: "etape-valider", etat: "faite", quand: jourHeure(recueLe) }
-      : { nom: "Livré", icone: "etape-livre", etat: "a-venir", quand: `Prévu ${jourCourt(livraisonPrevue)}` },
+      ? { nom: "Livré", icone: "etape-valider", etat: "faite", quand: jourHeure(recueLe) + preuve }
+      : { nom: "Livré", icone: "etape-livre", etat: "a-venir", quand: `Prévu ${jourCourt(livraisonPrevue)} · scan du code QR` },
   ];
 
   return (
@@ -44,7 +46,7 @@ export default function Suivi() {
             <h2>{recueLe ? "Commande livrée" : "En route vers vous"}</h2>
             <p>
               {recueLe
-                ? `Vous avez confirmé la réception le ${jourLong(recueLe)}.`
+                ? `Livrée ${jourCourt(recueLe)} à ${heure(recueLe)}${preuve}`
                 : `Arrivée estimée : ${jourLong(livraisonPrevue)}, entre 10\u00a0h et 13\u00a0h`}
             </p>
           </section>
@@ -68,28 +70,25 @@ export default function Suivi() {
         <div className="commande__resume">
           {!recueLe && (
             <div className="bloc">
-              <div className="cadre livreur">
+              <Link className="cadre livreur" to={`/commandes/${numero}/code`}>
                 <span><Icone nom="livraison" /></span>
                 <div>
                   <p>Livreur Sunu Luuma · Ibrahima</p>
-                  <p className="livreur__code">Code de remise à donner : {commande.codeRemise}</p>
+                  <p className="livreur__code">Code de remise : {codeRemise} · QR à présenter</p>
                 </div>
-              </div>
+              </Link>
             </div>
           )}
-          <Link className="suivi__aide" to="/aide"><Icone nom="aide" />Un souci ? Contacter le support</Link>
+          <Link className="suivi__aide" to={`/aide?commande=${numero}`}><Icone nom="aide" />Un souci ? Contacter le support</Link>
           {!commande.avis && (
             <div className="barre-fixe">
-              <button
-                className="bouton bouton--grand"
-                type="button"
-                onClick={() => {
-                  if (!recueLe) confirmerReception(numero);
-                  avis.current.showModal();
-                }}
-              >
-                {recueLe ? "Donner mon avis" : "J'ai reçu ma commande"}
-              </button>
+              {recueLe
+                ? (
+                  <button className="bouton bouton--grand" type="button" onClick={() => avis.current.showModal()}>
+                    Donner mon avis
+                  </button>
+                )
+                : <Link className="bouton bouton--grand" to={`/commandes/${numero}/code`}>Afficher mon code QR</Link>}
             </div>
           )}
         </div>

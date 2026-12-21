@@ -19,6 +19,13 @@ export const CATEGORIES_PAR_ACTIVITE = {
   "Bijoux & accessoires": ["Accessoires"],
 };
 
+export const DESCRIPTION_MAX = 200;
+
+export const MOYENS_DE_VERSEMENT = [
+  { nom: "Wave", logo: "/assets/images/paiement-wave.png" },
+  { nom: "Orange Money", logo: "/assets/images/paiement-orange-money.png" },
+];
+
 /** « Beauté d'Awa » → « beaute-d-awa » */
 export const creerAdresse = (nom) =>
   nom.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
@@ -28,6 +35,16 @@ export const creerAdresse = (nom) =>
 export const adresseLibre = (adresse) =>
   !BOUTIQUES.some(({ id }) => id === adresse) &&
   !listerComptes("vendeurs").some(({ boutique }) => boutique?.adresse === adresse);
+
+/** Où les livreurs récupèrent les colis. Par défaut, l'adresse donnée dans le profil. */
+export const lieuDeRamassage = ({ boutique, profil }) =>
+  boutique.ramassage ?? { ville: profil?.ville, quartier: profil?.quartier, repere: "" };
+
+/** État affiché de la boutique : { nom, visible }. */
+export function etatBoutique({ ouverte = true, vacances = false }) {
+  if (vacances) return { nom: "En vacances", visible: false };
+  return ouverte ? { nom: "Ouverte", visible: true } : { nom: "Fermée", visible: false };
+}
 
 /** Où le vendeur reçoit son argent : { moyen: "Wave", numero: "78 230 41 77" }. */
 export function moyenDeVersement({ telephone, profil }) {

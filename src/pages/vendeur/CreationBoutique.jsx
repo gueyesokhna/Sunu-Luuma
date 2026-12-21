@@ -3,16 +3,14 @@ import { Navigate, useNavigate } from "react-router";
 import ApercuBoutique from "../../components/ApercuBoutique.jsx";
 import Champ from "../../components/Champ.jsx";
 import ChampFichier from "../../components/ChampFichier.jsx";
+import ChoixCategories from "../../components/ChoixCategories.jsx";
+import ChoixPhoto, { IMAGES } from "../../components/ChoixPhoto.jsx";
 import EnteteRetour from "../../components/EnteteRetour.jsx";
-import Icone from "../../components/Icone.jsx";
 import Panneau from "../../components/Panneau.jsx";
 import Progression from "../../components/Progression.jsx";
-import { adresseLibre, CATEGORIES, CATEGORIES_PAR_ACTIVITE, creerAdresse } from "../../data/vendeur.js";
+import { adresseLibre, CATEGORIES_PAR_ACTIVITE, creerAdresse, DESCRIPTION_MAX } from "../../data/vendeur.js";
 import { reduireImage } from "../../reduireImage.js";
 import { useVendeur } from "../../VendeurContext.jsx";
-
-const IMAGES = ["image/jpeg", "image/png", "image/webp"];
-const DESCRIPTION_MAX = 200;
 
 /** Étape 2 sur 2 : création de la vitrine, avec aperçu en direct. */
 export default function CreationBoutique() {
@@ -59,19 +57,7 @@ export default function CreationBoutique() {
           <Progression nom="Création de la boutique" etape={2} />
           <h1>Créez votre vitrine</h1>
 
-          <ChampFichier
-            className="photo-ronde photo-ronde--logo"
-            types={IMAGES}
-            onFichier={async (fichier) => changer({ logo: await reduireImage(fichier, 192, 192) })}
-          >
-            <span className="photo-ronde__image">
-              {boutique.logo ? <img src={boutique.logo} alt="" /> : <Icone nom="photo" />}
-            </span>
-            <span>
-              <span className="photo-ronde__titre">Logo de la boutique</span>
-              <strong>{boutique.logo ? "Changer le logo" : "Ajouter un logo"}</strong>
-            </span>
-          </ChampFichier>
+          <ChoixPhoto logo photo={boutique.logo} onPhoto={(logo) => changer({ logo })} />
 
           <Champ
             etiquette="Nom de la boutique" name="nom" placeholder="Ex. Ma boutique" maxLength="40"
@@ -79,25 +65,10 @@ export default function CreationBoutique() {
             aide={libre ? `sunuluuma.sn/${adresse} est disponible` : undefined} erreur={erreurNom}
           />
 
-          <fieldset className="champ">
-            <legend className="champ__etiquette">Catégories principales</legend>
-            <div className="puces">
-              {CATEGORIES.map((nom) => {
-                const choisie = boutique.categories.includes(nom);
-                return (
-                  <button
-                    key={nom} className="puce" type="button" aria-pressed={choisie}
-                    onClick={() => changer({
-                      categories: CATEGORIES.filter((c) => (c === nom ? !choisie : boutique.categories.includes(c))),
-                    })}
-                  >
-                    {nom}
-                  </button>
-                );
-              })}
-            </div>
-            {erreurs.categories && <p className="erreur" role="alert">{erreurs.categories}</p>}
-          </fieldset>
+          <ChoixCategories
+            categories={boutique.categories} erreur={erreurs.categories}
+            onChange={(categories) => changer({ categories })}
+          />
 
           <Champ
             etiquette="Description" name="description" placeholder="Décrivez en quelques mots" required={false}

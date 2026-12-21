@@ -5,6 +5,7 @@ import Encadre from "../../components/Encadre.jsx";
 import EnteteRetour from "../../components/EnteteRetour.jsx";
 import Icone from "../../components/Icone.jsx";
 import { compterArticles, creerCreneaux } from "../../data/commandesVendeur.js";
+import { lieuDeRamassage } from "../../data/vendeur.js";
 import { ajouterJours } from "../../dates.js";
 import { useVendeur } from "../../VendeurContext.jsx";
 
@@ -28,7 +29,7 @@ export default function PreparerCommande() {
     `Coller l'étiquette ${numero} sur le colis`,
   ];
   const faites = commande.taches ?? []; // numéros des tâches cochées, gardés avec la commande
-  const creneaux = creerCreneaux(vendeur.profil?.quartier);
+  const creneaux = creerCreneaux(lieuDeRamassage(vendeur).quartier);
   const choisi = creneaux.find(({ id }) => id === idCreneau) ?? creneaux[0];
   const relais = choisi.id === "relais";
 

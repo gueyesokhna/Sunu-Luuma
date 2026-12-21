@@ -18,5 +18,14 @@ export function useStockage(cle, defaut) {
     }
   }, [cle, valeur]);
 
+  // Modifié dans un autre onglet (ex. le livreur valide la remise) : on suit.
+  useEffect(() => {
+    const suivre = ({ key, newValue }) => {
+      if (key === cle && newValue !== null) setValeur(JSON.parse(newValue));
+    };
+    window.addEventListener("storage", suivre);
+    return () => window.removeEventListener("storage", suivre);
+  }, [cle]);
+
   return [valeur, setValeur];
 }

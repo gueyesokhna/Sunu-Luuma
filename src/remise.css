@@ -1,0 +1,118 @@
+/* Remise du colis, côté acheteur et livreur : mobile d'abord (maquette Figma). */
+.remise { display: flex; flex-direction: column; gap: 16px; padding: 20px 16px 112px; }
+.remise__intro { display: flex; flex-direction: column; gap: 6px; }
+.remise__intro h1 { font: var(--titre-2); }
+.remise__intro p, .remise__texte { color: var(--taupe-mineral); }
+
+/* ---------- Code QR de l'acheteur ---------- */
+.remise__carte { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 20px; text-align: center; }
+.remise__qr { padding: 10px; }
+.code-qr { display: block; width: 184px; height: 184px; color: var(--obsidienne-prune); }
+.remise__ou { color: var(--taupe-mineral); font: var(--legende); }
+.remise__code { padding-left: .3em; color: var(--bordeaux); font: 700 34px/32px "Poppins", sans-serif; letter-spacing: .3em; }
+.remise__commande { font: var(--legende-forte); }
+a.remise__qr { display: block; transition: border-color .15s; }
+.remise__astuce { color: var(--bordeaux); font: var(--legende); }
+.remise__lien { align-self: center; display: inline-flex; align-items: center; min-height: 44px; color: var(--bordeaux); font: var(--corps-fort); }
+
+/* ---------- Scan du code (simulation) ---------- */
+.remise--scan { align-items: center; padding-top: 27px; text-align: center; }
+.remise--scan h1 { font: 700 24px/32px "Poppins", sans-serif; }
+.remise--scan .remise__texte { margin-top: -8px; }
+.simulation { position: relative; display: grid; place-items: center; width: 260px; height: 260px; margin: 54px 0 24px; border: 1px solid var(--quartz-fume); border-radius: 24px; background: var(--blanc); }
+.simulation::before {
+  --coin: linear-gradient(var(--bordeaux) 0 0) no-repeat;
+  content: "";
+  position: absolute;
+  inset: -14px;
+  background:
+    var(--coin) 0 0 / 40px 6px, var(--coin) 0 0 / 6px 40px,
+    var(--coin) 100% 0 / 40px 6px, var(--coin) 100% 0 / 6px 40px,
+    var(--coin) 0 100% / 40px 6px, var(--coin) 0 100% / 6px 40px,
+    var(--coin) 100% 100% / 40px 6px, var(--coin) 100% 100% / 6px 40px;
+  pointer-events: none;
+}
+.simulation__ligne { position: absolute; top: calc(50% - 2px); right: 11px; left: 11px; height: 4px; border-radius: 2px; background: var(--ambre-solaire); animation: balayage 1.8s ease-in-out infinite alternate; }
+.remise--scan .remise__note { max-width: 300px; }
+@media (prefers-reduced-motion: reduce) { .simulation__ligne { animation: none; } }
+
+.remise__securite { display: flex; align-items: flex-start; gap: 10px; padding: 12px; border-radius: 12px; background: var(--ambre-clair); font: var(--legende); }
+
+/* ---------- Livraison confirmée ---------- */
+.remise--livree { align-items: center; padding-top: 32px; text-align: center; }
+.remise--livree:has(.barre-fixe--pile) { padding-bottom: 170px; }
+.remise__picto { display: grid; place-items: center; width: 88px; height: 88px; border-radius: 50%; background: var(--vert-clair); }
+.remise--livree h1 { font: 700 24px/32px "Poppins", sans-serif; }
+.remise__recap { align-self: stretch; gap: 12px; }
+.remise__recap dt { text-align: left; }
+.remise__recap .est-valide { color: var(--vert); }
+.remise__recap dd { text-align: right; white-space: normal; }
+
+/* ---------- Livreur ---------- */
+.espace-livreur__barre { display: flex; align-items: center; justify-content: space-between; height: calc(56px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) var(--bord) 0; border-bottom: 1px solid var(--quartz-fume); background: var(--blanc); font: var(--corps-fort); }
+.livreur--commande { padding: 14px; }
+.livreur > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.remise__note { color: var(--taupe-mineral); font: var(--legende); text-align: center; }
+.remise > .erreur { text-align: center; }
+.remise__info { display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 12px; background: var(--sable-de-soie); font: var(--corps-fort); }
+.remise__info p:last-child { color: var(--taupe-mineral); font: var(--legende); }
+.code--remise { grid-template-columns: repeat(var(--chiffres), minmax(0, 64px)); justify-content: center; gap: 12px; margin-top: 0; }
+.code--remise span { height: 72px; border-radius: 12px; font: 700 24px/32px "Poppins", sans-serif; }
+.code--remise .est-rempli, .code--remise:has(input:focus):not(:has(.est-actif)) span:last-child { border: 2px solid var(--bordeaux); }
+
+.livraisons { padding: 20px var(--bord) 32px; }
+.livraisons h1 { font: var(--titre-2); }
+.livraisons__demo { margin: 4px 0 16px; color: var(--taupe-mineral); font: var(--legende); }
+.livraisons ul { display: grid; gap: 12px; }
+.livraisons li { min-width: 0; }
+
+/* Viseur : la vidéo remplit le cadre noir, les coins orange sont tracés par-dessus. */
+.viseur { position: relative; display: grid; place-items: center; height: 340px; overflow: hidden; border-radius: 20px; background: var(--obsidienne-prune); color: var(--blanc); text-align: center; }
+.viseur video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.viseur__consigne { position: absolute; top: 20px; right: 16px; left: 16px; font: var(--legende-forte); text-shadow: 0 0 4px var(--obsidienne-prune); }
+.viseur__cadre {
+  --coin: linear-gradient(var(--ambre-solaire) 0 0) no-repeat;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 218px;
+  height: 218px;
+  margin-top: 18px;
+  padding: 16px;
+  background:
+    var(--coin) 0 0 / 36px 5px, var(--coin) 0 0 / 5px 36px,
+    var(--coin) 100% 0 / 36px 5px, var(--coin) 100% 0 / 5px 36px,
+    var(--coin) 0 100% / 36px 5px, var(--coin) 0 100% / 5px 36px,
+    var(--coin) 100% 100% / 36px 5px, var(--coin) 100% 100% / 5px 36px;
+  font: var(--legende);
+}
+.viseur__cadre button { min-height: 44px; padding: 0 16px; color: var(--ambre-solaire); font: var(--corps-fort); text-decoration: underline; }
+.viseur__cadre button:focus-visible { outline-color: var(--ambre-solaire); }
+.viseur__ligne { position: absolute; top: 50%; right: 8px; left: 8px; height: 2px; border-radius: 1px; background: var(--ambre-solaire); box-shadow: 0 0 8px #e87d1fcc; animation: balayage 2.4s ease-in-out infinite alternate; }
+@keyframes balayage { from { transform: translateY(-90px); } to { transform: translateY(90px); } }
+
+@media (max-width: 767.98px) {
+  .page:has(.remise) .pied, .espace-livreur:has(.entete-retour) .espace-livreur__barre { display: none; }
+}
+@media (min-width: 768px) {
+  .remise { max-width: 592px; margin: 0 auto; padding: 24px 16px 48px; }
+  .remise--livree:has(.barre-fixe--pile) { padding-bottom: 48px; }
+  .remise .barre-fixe { width: 100%; }
+  .viseur { height: 420px; }
+
+  /* Le code à gauche, les consignes et le bouton à droite */
+  .remise--code { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; gap: 20px 40px; max-width: none; padding: 24px var(--bord) 48px; }
+  .remise--code .remise__carte { grid-row: 1 / 5; grid-column: 1; padding: 32px 20px; }
+  .remise--code .remise__intro, .remise--code .remise__securite, .remise--code .remise__lien, .remise--code .barre-fixe { grid-column: 2; }
+  .remise--code .remise__lien { justify-self: start; }
+  .remise--code .barre-fixe { align-self: start; }
+  .remise--code .code-qr { width: 240px; height: 240px; }
+
+  .livraisons { padding: 32px var(--bord) 48px; }
+  .livraisons ul { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .espace-livreur__barre { height: 72px; }
+}
+@media (hover: hover) {
+  a.livreur:hover, a.remise__qr:hover { border-color: var(--bordeaux); }
+  .remise__lien:hover { text-decoration: underline; }
+}

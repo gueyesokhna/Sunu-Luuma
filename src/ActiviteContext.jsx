@@ -10,6 +10,7 @@ export function ActiviteProvider({ children }) {
   const { vendeur: { telephone } } = useVendeur();
   const [enregistree, setEnregistree] = useStockage(`activiteVendeur:${telephone}`, null);
   const [exemples] = useState(creerExemples);
+  const [notificationsLues, setNotificationsLues] = useStockage(`notificationsLues:${telephone}`, []);
   const activite = enregistree ?? exemples;
   const { commandes, solde, versements } = activite;
 
@@ -31,6 +32,9 @@ export function ActiviteProvider({ children }) {
       solde: solde - montant,
       versements: [{ id: Date.now().toString(36), date: Date.now(), montant }, ...versements],
     }),
+    /** Identifiants des notifications ouvertes ou marquées comme lues. */
+    notificationsLues,
+    marquerNotifications: (ids) => setNotificationsLues([...new Set([...notificationsLues, ...ids])]),
     /** Vrai si l'exemple a été modifié ; `recommencer` le remet comme au départ. */
     modifiee: Boolean(enregistree),
     recommencer: () => setEnregistree(null),

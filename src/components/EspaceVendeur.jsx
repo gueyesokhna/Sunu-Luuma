@@ -1,6 +1,8 @@
-import { startTransition, useEffect, useRef } from "react";
-import { Link, Navigate, NavLink, Outlet, useLocation, useNavigate } from "react-router";
+import { useEffect, useRef } from "react";
+import { Link, Navigate, NavLink, Outlet, useLocation } from "react-router";
 import { useActivite } from "../ActiviteContext.jsx";
+import { useDeconnexionVendeur } from "../useDeconnexionVendeur.js";
+import { useNotificationsVendeur } from "../useNotificationsVendeur.js";
 import { useVendeur } from "../VendeurContext.jsx";
 import Icone from "./Icone.jsx";
 import LogoBoutique from "./LogoBoutique.jsx";
@@ -22,9 +24,9 @@ function IconeMenu({ nom }) {
 }
 
 function MenuVendeur() {
-  const { vendeur, deconnecter } = useVendeur();
+  const { vendeur } = useVendeur();
+  const deconnecter = useDeconnexionVendeur();
   const { nouvelles: { length: nombre } } = useActivite();
-  const naviguer = useNavigate();
 
   return (
     <>
@@ -46,16 +48,7 @@ function MenuVendeur() {
       </nav>
       <div className="menu-vendeur__liens menu-vendeur__bas">
         <Link to="/aide"><IconeMenu nom="aide" />Centre d'aide</Link>
-        <button
-          type="button"
-          // Les deux ensemble : sinon l'espace, déjà fermé, renverrait à la page de connexion.
-          onClick={() => startTransition(() => {
-            naviguer("/");
-            deconnecter();
-          })}
-        >
-          <IconeMenu nom="deconnexion" />Se déconnecter
-        </button>
+        <button type="button" onClick={deconnecter}><IconeMenu nom="deconnexion" />Se déconnecter</button>
       </div>
     </>
   );
@@ -64,7 +57,7 @@ function MenuVendeur() {
 /** Cadre des pages du vendeur : menu fixe à gauche sur ordinateur, tiroir sur mobile et tablette. */
 export default function EspaceVendeur() {
   const { vendeur } = useVendeur();
-  const { nouvelles: { length: nombre } } = useActivite();
+  const { nonLues } = useNotificationsVendeur();
   const { pathname } = useLocation();
   const menu = useRef(null);
 
@@ -100,9 +93,9 @@ export default function EspaceVendeur() {
             </button>
             <p className="espace__titre">{titre}</p>
             <Link
-              className={`bouton-icone ${nombre ? "espace__cloche" : ""}`}
-              to="/vendeur/commandes"
-              aria-label={`Nouvelles commandes : ${nombre}`}
+              className={`bouton-icone ${nonLues ? "espace__cloche" : ""}`}
+              to="/vendeur/notifications"
+              aria-label={nonLues ? `Notifications : ${nonLues} non lue${nonLues > 1 ? "s" : ""}` : "Notifications"}
             >
               <Icone nom="cloche" />
             </Link>

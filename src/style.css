@@ -623,6 +623,11 @@ body:has(dialog[open]) { overflow: hidden; }
 .champ input { width: 100%; height: 48px; padding: 0 14px; border: 1px solid var(--quartz-fume); border-radius: 10px; background: var(--blanc); color: inherit; font: var(--corps); }
 .champ input:focus, .avis textarea:focus { border-color: var(--ambre-solaire); outline: 1px solid var(--ambre-solaire); outline-offset: 0; }
 .champ input[aria-invalid="true"] { border-color: var(--bordeaux); }
+.champ__saisie { position: relative; }
+.champ__saisie input { padding-right: 50px; }
+.champ__oeil { position: absolute; top: 2px; right: 2px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 8px; }
+.champ__oeil:focus-visible { outline: 2px solid var(--ambre-solaire); outline-offset: -2px; }
+.champ__saisie input::-ms-reveal { display: none; }
 .champ__aide { color: #73696b; font: 400 12px/15px "Inter", sans-serif; }
 
 .case { display: flex; align-items: flex-start; gap: 10px; color: var(--taupe-mineral); font: var(--legende); cursor: pointer; }
@@ -774,6 +779,9 @@ body:has(dialog[open]) { overflow: hidden; }
   .page:has(.entete-retour, .entete-recherche, .sans-entete, .plein-ecran) > .entete { display: none; }
   .page:has(.barre-fixe) .pied { padding-bottom: 133px; }
   .page:has(.barre-fixe--pile) .pied { padding-bottom: 180px; }
+  /* Sans pied de page (paiement, confirmation), la place sous la barre est gardée dans le contenu. */
+  .page:not(:has(.pied, .remise)):has(.barre-fixe) > main { padding-bottom: 112px; }
+  .page:not(:has(.pied, .remise)):has(.barre-fixe--pile) > main { padding-bottom: 170px; }
   .suggestions li:nth-child(n + 3) { display: none; }
 }
 

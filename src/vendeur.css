@@ -76,11 +76,11 @@ fieldset.champ > .erreur { margin-top: 6px; }
 .verification__picto { display: grid; place-items: center; width: 104px; height: 104px; border-radius: 50%; background: var(--sable-de-soie); }
 .verification h1 { color: var(--obsidienne-prune); font: var(--titre-1); }
 .verification > p { max-width: 300px; }
-.verification .verification__renvoi { display: flex; align-items: center; gap: 6px; }
+.verification__renvoi { display: flex; align-items: center; gap: 6px; }
 .verification__lien { color: var(--bordeaux); font: var(--corps-fort); }
-.verification .verification__demo { max-width: none; padding: 8px 12px; border-radius: 8px; background: var(--sable-de-soie); font: var(--legende); }
+p.verification__demo { max-width: none; color: var(--taupe-mineral); text-align: center; padding: 8px 12px; border-radius: 8px; background: var(--sable-de-soie); font: var(--legende); }
 
-.code { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 48px)); gap: 8px; margin-top: 8px; }
+.code { position: relative; display: grid; grid-template-columns: repeat(var(--chiffres), minmax(0, 48px)); gap: 8px; margin-top: 8px; }
 .code input { position: absolute; inset: 0; z-index: 1; width: 100%; padding: 0; border: 0; opacity: 0; font-size: 16px; cursor: text; }
 .code span { display: grid; place-items: center; height: 56px; border: 1px solid var(--quartz-fume); border-radius: 10px; background: var(--blanc); color: var(--obsidienne-prune); font: 600 20px/28px "Poppins", sans-serif; }
 .code .est-rempli { border-color: var(--obsidienne-prune); }
@@ -163,7 +163,10 @@ fieldset.champ > .erreur { margin-top: 6px; }
 .graphique__barres li { flex: 1; }
 .graphique button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; color: var(--taupe-mineral); font: var(--legende); }
 .graphique__piste { display: flex; align-items: flex-end; width: 24px; height: 90px; }
-.graphique__piste span { width: 100%; border-radius: 4px 4px 0 0; background: var(--rose-pale); transition: background .15s; }
+.graphique__piste span { width: 100%; border-radius: 4px 4px 0 0; background: var(--rose-pale); transition: background .15s; animation: graphique-pousse .9s ease-out .15s backwards; }
+/* Prototype Figma « départ animation » : les barres partent de 6 px et montent ensemble. */
+@keyframes graphique-pousse { from { height: 6px; } }
+@media (prefers-reduced-motion: reduce) { .graphique__piste span { animation: none; } }
 .graphique .est-meilleur { color: var(--obsidienne-prune); }
 .graphique .est-meilleur .graphique__piste span { background: var(--bordeaux); }
 .graphique button:not(.est-meilleur):is(:hover, :focus) .graphique__piste span { background: var(--bordeaux-desactive); }
@@ -195,6 +198,23 @@ fieldset.champ > .erreur { margin-top: 6px; }
 .stock > img { border-radius: 8px; object-fit: cover; }
 .stock > div { flex: 1; min-width: 80px; color: var(--ambre-texte); font: var(--legende); }
 .stock p:first-child { color: var(--obsidienne-prune); font: var(--corps-fort); }
+
+/* ---------- Notifications ---------- */
+.notifications { display: flex; flex-direction: column; gap: 16px; max-width: calc(720px + 2 * var(--marge)); padding: 16px var(--marge) 24px; }
+.notifications__groupe { display: flex; flex-direction: column; gap: 16px; }
+.notifications__titre { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.notifications__titre h2 { font: var(--titre-2); }
+.notifications__tout-lire { min-height: 44px; margin: -10px 0; color: var(--bordeaux); font: var(--legende-forte); text-align: right; }
+.notifications__liste { overflow: hidden; border-radius: 16px; }
+.notifications__liste li + li { border-top: 1px solid var(--quartz-fume); }
+.notification { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; background: var(--blanc); transition: background .15s; }
+.notification:focus-visible { outline-offset: -2px; }
+.notification__pastille { display: grid; flex: none; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--rose-pale); }
+.notification__texte { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; color: var(--taupe-mineral); font: var(--legende); overflow-wrap: anywhere; }
+.notification__texte strong { color: var(--obsidienne-prune); font: var(--corps); }
+.notification.est-non-lue strong { font: var(--corps-fort); }
+.notification__point { flex: none; width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: var(--bordeaux); }
+.notifications .etat-vide { padding-top: 48px; }
 
 /* ---------- Mes produits ---------- */
 .badge--en-ligne { background: var(--vert-clair); color: var(--vert); }
@@ -327,8 +347,6 @@ fieldset.champ > .erreur { margin-top: 6px; }
 @media (max-width: 767.98px) {
   .espace:has(.entete-retour) .espace__entete { display: none; }
   .espace:has(.barre-fixe) .pied { padding-bottom: 133px; }
-  /* Ces écrans n'ont pas de pied de page dans la maquette */
-  .page:has(.sans-pied) .pied { display: none; }
 }
 
 /* ---------- Tablette ---------- */
@@ -486,6 +504,8 @@ fieldset.champ > .erreur { margin-top: 6px; }
 }
 
 @media (hover: hover) {
+  .notification:hover { background: var(--ecume-albatre); }
+  .notifications__tout-lire:hover { text-decoration: underline; }
   .depot:hover, .menu-vendeur__liens a:not(.active):hover, .menu-vendeur__liens button:hover { background: var(--sable-de-soie); }
   .depot:hover { border-color: var(--bordeaux-desactive); }
   .raccourcis a:hover { background: var(--rose-pale); }

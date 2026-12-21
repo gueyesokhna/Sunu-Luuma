@@ -1,0 +1,147 @@
+/* Vitrine publique, « Ma boutique » et « Paramètres » : mobile d'abord (maquette Figma). */
+
+/* ---------- Vitrine publique ---------- */
+.vitrine__apercu { padding: 10px var(--bord); background: var(--ambre-clair); color: var(--ambre-texte); font: var(--legende-forte); text-align: center; }
+.vitrine__banniere { display: block; width: 100%; height: 140px; background: var(--sable-de-soie); object-fit: cover; }
+.vitrine__identite { display: flex; flex-direction: column; padding: 0 var(--bord) 4px; }
+.vitrine .logo-boutique { position: relative; width: 88px; height: 88px; margin-top: -44px; border: 4px solid var(--ecume-albatre); font-size: 24px; }
+.vitrine__texte { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding-top: 14px; color: var(--taupe-mineral); }
+.vitrine__nom { display: flex; align-items: center; gap: 6px; }
+.vitrine h1 { min-width: 0; color: var(--obsidienne-prune); font: var(--titre-1); overflow-wrap: anywhere; }
+.vitrine__meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font: var(--legende); }
+.vitrine__meta li { display: flex; align-items: center; gap: 4px; }
+.vitrine__chiffres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding-top: 16px; }
+.vitrine__chiffres div { display: flex; flex-direction: column-reverse; align-items: center; gap: 2px; padding: 12px 4px; }
+.vitrine__chiffres dt { color: var(--taupe-mineral); font: var(--legende); }
+.vitrine__chiffres dd { margin: 0; color: var(--bordeaux); font: var(--titre-3); white-space: nowrap; }
+.vitrine .puces--defilement { padding-top: 16px; }
+.vitrine__produits { padding: 16px var(--bord) 4px; }
+.vitrine__protection { padding: 16px var(--bord) 24px; }
+.vitrine__rupture { color: var(--bordeaux); font: var(--legende-forte); }
+
+/* ---------- Pages de réglages ---------- */
+.reglages { display: flex; flex-direction: column; gap: 24px; max-width: 1200px; margin: 0 auto; padding: 20px var(--marge) 32px; }
+.reglages .message { margin: 0; }
+.reglages__colonne, .reglages section { display: flex; flex-direction: column; min-width: 0; }
+.reglages__colonne { gap: 24px; }
+.reglages section { gap: 12px; }
+.reglages section h2 { font: var(--titre-3); }
+.reglages__liste { margin: 0; overflow: hidden; }
+.reglages__liste > * + * { border-top: 1px solid var(--quartz-fume); }
+.reglage { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 56px; padding: 8px 16px; text-align: left; }
+.reglage:focus-visible { outline-offset: -2px; }
+.reglage__icone { display: grid; flex-shrink: 0; place-items: center; width: 22px; height: 22px; }
+.reglage__nom { flex: 1; min-width: 0; font: var(--corps-fort); }
+.reglage__nom small { display: block; margin-top: 2px; color: var(--taupe-mineral); font: var(--legende); }
+.reglage__valeur { margin: 0; color: var(--taupe-mineral); }
+.reglage--sortie { color: var(--bordeaux); }
+.reglage--interrupteur { gap: 12px; padding: 14px 16px; cursor: pointer; }
+.reglage--interrupteur input { appearance: none; flex-shrink: 0; width: 46px; height: 26px; margin: 0; border-radius: 13px; background: var(--quartz-fume); cursor: pointer; transition: background .2s; }
+.reglage--interrupteur input::before { content: ""; display: block; width: 20px; height: 20px; margin: 3px; border-radius: 50%; background: var(--blanc); box-shadow: 0 1px 2px #110e1433; transition: transform .2s; }
+.reglage--interrupteur input:checked { background: var(--vert); }
+.reglage--interrupteur input:checked::before { transform: translateX(20px); }
+.reglage--interrupteur input:focus-visible { outline: 2px solid var(--bordeaux); outline-offset: 2px; }
+
+.fenetre-formulaire { display: flex; flex-direction: column; gap: 16px; }
+.fenetre-formulaire__note { color: var(--taupe-mineral); }
+.fenetre-formulaire__retirer { align-self: center; min-height: 44px; padding: 0 12px; color: var(--bordeaux); font: var(--corps-fort); }
+.fenetre-formulaire input:disabled { background: var(--sable-de-soie); color: var(--taupe-mineral); }
+
+/* ---------- Ma boutique ---------- */
+.apercu-vitrine { display: grid; grid-template-columns: 60px minmax(0, 1fr) auto; align-items: center; gap: 0 12px; padding: 0 13px 16px; overflow: hidden; }
+.apercu-vitrine__banniere { grid-column: 1 / -1; width: calc(100% + 26px); height: 96px; margin: 0 -13px; background: var(--sable-de-soie); object-fit: cover; }
+.apercu-vitrine .logo-boutique { position: relative; align-self: start; width: 60px; height: 60px; margin-top: -31px; border: 3px solid var(--blanc); }
+.apercu-vitrine__texte { padding-top: 7px; color: var(--taupe-mineral); font: var(--legende); overflow-wrap: anywhere; }
+.apercu-vitrine__nom { color: var(--obsidienne-prune); font: 600 16px/24px "Poppins", sans-serif; }
+
+/* ---------- Paramètres ---------- */
+.profil-vendeur { display: flex; align-items: center; gap: 14px; padding: 16px; }
+.profil-vendeur > div { flex: 1; min-width: 0; color: var(--vert); font: var(--legende); overflow-wrap: anywhere; }
+.profil-vendeur .profil-vendeur__nom { color: var(--obsidienne-prune); font: 600 16px/24px "Poppins", sans-serif; }
+.profil-vendeur .logo-boutique { width: 56px; height: 56px; background: var(--ambre-clair); color: var(--ambre-texte); font-weight: 600; }
+.profil-vendeur .bouton-icone { flex-shrink: 0; margin: -8px -12px -8px 0; }
+
+/* ---------- Tablette et plus ---------- */
+@media (min-width: 768px) {
+  .vitrine { padding-top: 16px; }
+  .vitrine__apercu { margin: 0 var(--bord) 16px; padding: 10px 16px; border-radius: 10px; }
+  .vitrine__banniere { width: calc(100% - 2 * var(--bord)); height: 220px; margin: 0 var(--bord); border-radius: 16px; }
+  .vitrine__identite { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; gap: 0 20px; padding-left: calc(var(--bord) + 24px); }
+  .vitrine .logo-boutique { width: 112px; height: 112px; margin-top: -40px; }
+  .vitrine__texte { max-width: 560px; }
+  .vitrine__chiffres { align-self: start; grid-template-columns: repeat(3, 104px); }
+  .vitrine .puces--defilement { padding-top: 28px; }
+  .vitrine__produits { padding-top: 20px; }
+  .vitrine__protection { padding: 24px var(--bord) 48px; }
+
+  .reglages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; padding: 24px var(--marge) 48px; }
+  .reglages > .message, .profil-vendeur { grid-column: 1 / -1; }
+  .profil-vendeur { padding: 20px 24px; }
+  .apercu-vitrine__banniere { height: 128px; }
+}
+
+/* Petite tablette : les chiffres passent sous le texte */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .vitrine__identite { grid-template-columns: 112px minmax(0, 1fr); }
+  .vitrine__chiffres { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1280px) {
+  .vitrine__banniere { height: 280px; }
+  .apercu-vitrine__banniere { height: 160px; }
+}
+
+@media (hover: hover) {
+  a.reglage:hover, button.reglage:hover { background: var(--sable-de-soie); }
+  .fenetre-formulaire__retirer:hover { text-decoration: underline; }
+}
+
+/* ---------- Toutes les boutiques ---------- */
+.liste-boutiques { display: grid; gap: 12px; }
+.carte-boutique { display: flex; align-items: center; gap: 12px; height: 100%; padding: 14px; border: 1px solid var(--quartz-fume); border-radius: 16px; background: var(--blanc); }
+.carte-boutique .logo-boutique { width: 56px; height: 56px; }
+.carte-boutique > div { display: flex; flex: 1; flex-direction: column; gap: 3px; min-width: 0; color: var(--taupe-mineral); font: 400 13px/16px "Inter", sans-serif; }
+.carte-boutique h2 { display: flex; align-items: center; gap: 4px; color: var(--obsidienne-prune); font: 600 16px/19px "Inter", sans-serif; }
+.carte-boutique .carte-boutique__avis { font-size: 12px; }
+.carte-boutique__avis > span:first-child { color: var(--ambre-solaire); }
+.boutiques__vendre { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; padding: 16px; border-radius: 16px; background: var(--sable-de-soie); }
+.boutiques__vendre h2 { margin-bottom: 6px; font: 600 15px/18px "Inter", sans-serif; }
+.boutiques__vendre p { color: var(--taupe-mineral); font-size: 13px; line-height: 18px; }
+.boutiques__vendre a { align-self: flex-start; padding: 4px 0; color: var(--bordeaux); font: 600 14px/17px "Inter", sans-serif; }
+
+/* ---------- Aide et support ---------- */
+.aide { display: flex; flex-direction: column; gap: 14px; padding: 20px var(--bord) 32px; }
+.aide h1 { margin-bottom: 14px; font: 700 22px/32px "Poppins", sans-serif; }
+.aide__intro p { color: var(--taupe-mineral); line-height: 20px; }
+.aide__questions { display: flex; flex-direction: column; gap: 14px; }
+.aide details { border: 1px solid var(--quartz-fume); border-radius: 14px; background: var(--blanc); }
+.aide details[open] { border-color: var(--bordeaux); }
+.aide summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 14px; font: 600 15px/22px "Inter", sans-serif; list-style: none; cursor: pointer; }
+.aide summary::-webkit-details-marker { display: none; }
+.aide summary img { flex-shrink: 0; width: 20px; height: 20px; transition: transform .2s; }
+.aide details[open] summary { padding-bottom: 8px; }
+.aide details[open] summary img { transform: rotate(180deg); }
+.aide details p { padding: 0 16px 14px; color: var(--taupe-mineral); line-height: 20px; }
+.aide__support { display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 16px; background: var(--sable-de-soie); }
+.aide__support h2 { font: 600 16px/23px "Inter", sans-serif; }
+.aide__support p { color: var(--taupe-mineral); font-size: 13px; line-height: 19px; }
+.aide__support .bouton { height: 44px; padding: 0 8px; }
+
+@media (min-width: 768px) {
+  .liste-boutiques { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .boutiques__vendre { flex-direction: row; align-items: center; justify-content: space-between; gap: 24px; margin-top: 24px; padding: 20px 24px; }
+  .boutiques__vendre a { flex-shrink: 0; align-self: center; }
+  .aide { gap: 20px; padding-bottom: 48px; }
+  .aide h1 { margin-bottom: 8px; font-size: 28px; line-height: 36px; }
+  .aide__support { padding: 24px; }
+}
+@media (min-width: 1024px) {
+  .aide { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 24px; align-items: start; }
+  .aide__intro { grid-column: 1 / -1; }
+  .aide__support { position: sticky; top: 112px; }
+}
+@media (min-width: 1280px) { .liste-boutiques { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (hover: hover) {
+  .carte-boutique:hover, .aide details:hover { border-color: var(--bordeaux-desactive); }
+  .boutiques__vendre a:hover { text-decoration: underline; }
+}

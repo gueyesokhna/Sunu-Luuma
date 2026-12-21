@@ -62,7 +62,7 @@ export default function PaiementEnCours() {
         {state.nouvelleTentative
           ? `Nous relançons le paiement ${moyen.nom}. Cela ne prend que quelques secondes.`
           : mobile
-            ? "Validez la demande sur votre téléphone (Wave, Orange Money ou Free Money). Ne fermez pas cette page."
+            ? "Validez la demande sur votre téléphone (Wave ou Orange Money). Ne fermez pas cette page."
             : "Nous vérifions votre carte bancaire. Ne fermez pas cette page."}
       </p>
       <div className="attente__points" aria-hidden="true"><span /><span /><span /></div>

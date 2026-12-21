@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { useParams, useSearchParams } from "react-router";
+import { useParams } from "react-router";
 import { GrilleProduits } from "../components/CarteProduit.jsx";
 import EnteteRetour from "../components/EnteteRetour.jsx";
 import FiltresDialogue, { TRANCHES_DE_PRIX } from "../components/FiltresDialogue.jsx";
@@ -7,6 +7,7 @@ import Icone from "../components/Icone.jsx";
 import Selecteur from "../components/Selecteur.jsx";
 import { RAYONS } from "../data/catalogue.js";
 import { PRODUITS } from "../data/produits.js";
+import { useParametres } from "../useParametres.js";
 import Introuvable from "./Introuvable.jsx";
 
 const TRIS = [
@@ -15,22 +16,20 @@ const TRIS = [
   { id: "prix-decroissant", nom: "Prix décroissant", comparer: (a, b) => b.prix - a.prix },
 ];
 
-/** Produits d'un rayon. Filtres et tri sont gardés dans l'adresse de la page. */
-export default function Rayon() {
+/** Page « Tous les produits » : les rayons y servent de types. */
+const TOUS = {
+  titre: "Tous les produits",
+  types: RAYONS.map(({ id, nom, titre }) => ({ id, nom: id === "soins" ? titre : nom })),
+};
+
+/** Produits d'un rayon, ou de tout le site avec `tous`. Filtres et tri sont gardés dans l'adresse de la page. */
+export default function Rayon({ tous }) {
   const { id: idRayon } = useParams();
-  const rayon = RAYONS.find(({ id }) => id === idRayon);
-  const [parametres, setParametres] = useSearchParams();
+  const rayon = tous ? TOUS : RAYONS.find(({ id }) => id === idRayon);
+  const { parametres, modifier, effacer } = useParametres();
   const filtres = useRef(null);
 
   if (!rayon) return <Introuvable texte="Ce rayon n'existe pas ou a été retiré." />;
-
-  const modifier = (nom, valeurs) =>
-    setParametres((avant) => {
-      const apres = new URLSearchParams(avant);
-      apres.delete(nom);
-      valeurs.forEach((valeur) => apres.append(nom, valeur));
-      return apres;
-    }, { replace: true });
 
   const type = parametres.get("type") ?? "";
   const tri = TRIS.find(({ id }) => id === parametres.get("tri")) ?? TRIS[0];
@@ -38,16 +37,16 @@ export default function Rayon() {
   const tranche = TRANCHES_DE_PRIX.find(({ id }) => id === parametres.get("prix"));
   const nombreFiltres = choixBoutiques.length + (tranche ? 1 : 0);
 
-  const duRayon = PRODUITS.filter((produit) => produit.rayon === rayon.id);
+  const duRayon = tous ? PRODUITS : PRODUITS.filter((produit) => produit.rayon === rayon.id);
   const produits = duRayon
-    .filter((p) => !type || p.types.includes(type))
+    .filter((p) => !type || (tous ? p.rayon === type : p.types.includes(type)))
     .filter((p) => !choixBoutiques.length || choixBoutiques.includes(p.boutique))
     .filter((p) => !tranche || (p.prix >= tranche.min && p.prix <= tranche.max))
     .sort(tri.comparer);
 
   return (
     <>
-      <EnteteRetour titre={rayon.titre} repli="/categories" />
+      <EnteteRetour titre={rayon.titre} repli={tous ? "/" : "/categories"} />
 
       {rayon.types.length > 0 && (
         <div className="puces puces--defilement defilement" role="group" aria-label="Type de produit">
@@ -89,7 +88,7 @@ export default function Rayon() {
           : (
             <div className="liste__vide">
               <p>Aucun produit ne correspond à ces filtres.</p>
-              <button className="bouton bouton--secondaire" type="button" onClick={() => setParametres({}, { replace: true })}>
+              <button className="bouton bouton--secondaire" type="button" onClick={() => effacer()}>
                 Effacer les filtres
               </button>
             </div>
@@ -103,12 +102,7 @@ export default function Rayon() {
         choixPrix={tranche?.id ?? ""}
         nombre={produits.length}
         modifier={modifier}
-        effacer={() => {
-          const reste = new URLSearchParams(parametres);
-          reste.delete("boutique");
-          reste.delete("prix");
-          setParametres(reste, { replace: true });
-        }}
+        effacer={() => effacer("boutique", "prix")}
       />
     </>
   );
