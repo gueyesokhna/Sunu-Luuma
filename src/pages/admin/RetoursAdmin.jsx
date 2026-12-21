@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { Link } from "react-router";
 import { useAdmin } from "../../AdminContext.jsx";
 import {
-  BarreOutilsAdmin, contient, InfosAdmin, passeFiltres, TableauAdmin, TitreAdmin, ToastAdmin, useToast,
+  BarreOutilsAdmin, contient, FenetreAdmin, InfosAdmin, passeFiltres, TableauAdmin, TitreAdmin, ToastAdmin, useToast,
 } from "../../components/OutilsAdmin.jsx";
 import { COMMANDES, FILTRES_RETOURS, RETOURS_OUVERTS, RETOURS_RESOLUS, STATISTIQUES_RETOURS, STATUTS_RETOUR } from "../../data/admin.js";
 import { formaterPrixCourt } from "../../formaterPrix.js";
@@ -33,8 +33,36 @@ const moyenDe = (numero) => {
   return paiement === "Carte" ? "carte bancaire" : paiement;
 };
 
+/** Le motif part par SMS à la cliente et à la vendeuse. */
+function FenetreRejet({ retour, onRejeter, onFermer }) {
+  const [motif, setMotif] = useState("");
+  return (
+    <FenetreAdmin
+      titre="Rejeter la demande"
+      texte={`${retour.cliente} et ${retour.boutique} reçoivent ce motif par SMS. La commande reste acquise à la vendeuse.`}
+      onFermer={onFermer}
+      actions={(fermer) => (
+        <>
+          <button className="bouton bouton--texte bouton--admin" type="button" onClick={fermer}>Annuler</button>
+          <button className="bouton bouton--admin" type="button" disabled={!motif.trim()} onClick={() => { onRejeter(motif.trim()); fermer(); }}>Rejeter et prévenir</button>
+        </>
+      )}
+    >
+      <label className="champ-admin">
+        <span>Raison du refus</span>
+        <textarea
+          rows="3"
+          placeholder="Par exemple : le délai de retour de 7 jours est dépassé."
+          value={motif}
+          onChange={(evenement) => setMotif(evenement.target.value)}
+        />
+      </label>
+    </FenetreAdmin>
+  );
+}
+
 /** Pièces du dossier et décision de l'équipe pour un retour ouvert. */
-function DetailRetour({ retour, decision, onDecider, zone }) {
+function DetailRetour({ retour, decision, motif, onDecider, zone }) {
   const statut = STATUTS_RETOUR[decision ?? retour.statut];
   return (
     <section className="carte-admin retour-admin" aria-labelledby="retour-titre" ref={zone} tabIndex="-1">
@@ -71,7 +99,7 @@ function DetailRetour({ retour, decision, onDecider, zone }) {
         <p>« {retour.reponse} »</p>
       </div>
       {decision ? (
-        <p className="dossier-admin__resultat" role="status">{RESULTATS[decision]}</p>
+        <p className="dossier-admin__resultat" role="status">{RESULTATS[decision]}{decision === "rejete" && motif && ` Raison : ${motif}`}</p>
       ) : (
         <>
           <button className="bouton bouton--grand bouton--admin-grand" type="button" onClick={() => onDecider("echange")}>Proposer un échange</button>
@@ -91,6 +119,7 @@ export default function RetoursAdmin() {
   const [onglet, setOnglet] = useState("ouverts");
   const [recherche, setRecherche] = useState("");
   const [filtres, setFiltres] = useState({});
+  const [rejet, setRejet] = useState(false);
   const [choisi, setChoisi] = useState(RETOURS_OUVERTS[0].id);
   const [toast, afficherToast, fermerToast] = useToast();
   const zoneDetail = useRef(null);
@@ -124,8 +153,8 @@ export default function RetoursAdmin() {
     }
   };
 
-  const trancher = (decision) => {
-    decider("retours", { [retour.id]: decision });
+  const trancher = (decision, motif) => {
+    decider("retours", { [retour.id]: decision, ...(motif && { [`motif-${retour.id}`]: motif }) });
     afficherToast({
       echange: { titre: "Échange proposé", texte: `${retour.echange} ${retour.cliente} a été prévenue par SMS.` },
       rembourse: { titre: "Remboursement lancé", texte: `${formaterPrixCourt(retour.prix)} renvoyés à ${retour.cliente} par ${moyenDe(retour.commande)}.` },
@@ -191,7 +220,7 @@ export default function RetoursAdmin() {
           </div>
           <div className="colonnes-admin__cote">
             {retour
-              ? <DetailRetour key={retour.id} retour={retour} decision={decisions[retour.id]} onDecider={trancher} zone={zoneDetail} />
+              ? <DetailRetour key={retour.id} retour={retour} decision={decisions[retour.id]} motif={decisions[`motif-${retour.id}`]} onDecider={(decision) => (decision === "rejete" ? setRejet(true) : trancher(decision))} zone={zoneDetail} />
               : <p className="carte-admin page-admin__vide">Choisissez un retour pour voir son dossier.</p>}
           </div>
         </div>
@@ -217,6 +246,8 @@ export default function RetoursAdmin() {
           })}
         />
       )}
+
+      {rejet && retour && <FenetreRejet retour={retour} onFermer={() => setRejet(false)} onRejeter={(motif) => trancher("rejete", motif)} />}
 
       <ToastAdmin toast={toast} onFermer={fermerToast} />
     </div>
