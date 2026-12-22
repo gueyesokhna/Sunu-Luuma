@@ -38,7 +38,7 @@ export default function Connexion() {
       <form className="compte__formulaire" onSubmit={envoyer}>
         <Icone nom="logo" className="compte__logo" width="128" height="60" />
         <div className="compte__titre compte__titre--centre">
-          <h1>Bon retour parmi nous</h1>
+          <h1>Heureux de vous revoir</h1>
           <p>Connectez-vous pour {pourCommander ? "finaliser votre commande" : "suivre vos commandes"}.</p>
         </div>
         <TypeDeCompte autre="/vendeur/connexion" />
