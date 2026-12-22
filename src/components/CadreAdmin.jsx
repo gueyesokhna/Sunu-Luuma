@@ -9,7 +9,7 @@ export default function CadreAdmin({ children }) {
         <div className="acces-admin__message">
           <p className="acces-admin__surtitre">Espace administration</p>
           <p className="acces-admin__accroche">Gérez la place de marché en toute sérénité</p>
-          <p>Validez les vendeuses, modérez les produits et les questions, suivez les commandes et les versements, au même endroit.</p>
+          <p>Validez les vendeurs, modérez les produits et les questions, suivez les commandes et les versements, au même endroit.</p>
         </div>
         <img className="acces-admin__photo" src="/assets/images/admin-connexion.jpg" alt="" />
         <p className="acces-admin__mention">© 2026 Sunu Luuma · Accès réservé à l'équipe</p>

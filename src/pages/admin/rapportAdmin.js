@@ -64,7 +64,7 @@ export function telechargerRapport({ periode, admin, aTraiter }) {
   ajouter(`${periode.libelleVentes} : ${formaterPrix(periode.ventes)}`);
   ajouter(`Commission Sunu Luuma (${TAUX_COMMISSION * 100} %) : ${formaterPrix(periode.ventes * TAUX_COMMISSION)}`);
   ajouter(`Commandes : ${formaterNombre(periode.commandes)}`);
-  ajouter(`Vendeuses actives : ${VENDEUSES_ACTIVES}`, { espace: 30 });
+  ajouter(`Vendeurs actifs : ${VENDEUSES_ACTIVES}`, { espace: 30 });
 
   ajouter("Ventes des 7 derniers jours", { taille: 13, gras: true, espace: 22 });
   for (const { jour, montant } of VENTES_SEMAINE) colonnes([jour[0].toUpperCase() + jour.slice(1), formaterPrix(montant)], [56, 200]);

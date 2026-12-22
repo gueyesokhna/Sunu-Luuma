@@ -168,7 +168,7 @@ export default function TableauDeBordAdmin() {
         <Indicateur chemin="/admin/paiements" icone="kpi-portefeuille" evolution={EVOLUTION.ventes} valeur={formaterPrixCourt(periode.ventes)} libelle={periode.libelleVentes} />
         <Indicateur icone="kpi-statistiques" evolution={EVOLUTION.commission} valeur={formaterPrixCourt(periode.ventes * TAUX_COMMISSION)} libelle={`Commission Sunu Luuma (${TAUX_COMMISSION * 100} %)`} />
         <Indicateur chemin="/admin/commandes" icone="kpi-colis" evolution={EVOLUTION.commandes} valeur={formaterNombre(periode.commandes)} libelle="Commandes" />
-        <Indicateur chemin="/admin/vendeuses" icone="kpi-boutique" evolution={EVOLUTION.vendeuses} valeur={VENDEUSES_ACTIVES} libelle="Vendeuses actives" />
+        <Indicateur chemin="/admin/vendeuses" icone="kpi-boutique" evolution={EVOLUTION.vendeuses} valeur={VENDEUSES_ACTIVES} libelle="Vendeurs actifs" />
       </div>
 
       <div className="grille-admin">

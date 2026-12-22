@@ -141,7 +141,7 @@ export default function SupportAdmin() {
 
   return (
     <div className="page-admin">
-      <TitreAdmin titre="Support" texte="Demandes reçues via « Besoin d'aide ? » côté clientes et vendeuses. Réponses envoyées par SMS." />
+      <TitreAdmin titre="Support" texte="Demandes reçues via « Besoin d'aide ? » côté clientes et vendeurs. Réponses envoyées par SMS." />
 
       <BarreOutilsAdmin
         libelleOnglets="Statut des tickets"

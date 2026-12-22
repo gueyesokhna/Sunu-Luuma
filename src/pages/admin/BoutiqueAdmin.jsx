@@ -30,7 +30,7 @@ const COLONNES_CONCERNEES = [
   { id: "statut", libelle: "Statut", largeur: 120 },
 ];
 
-/** Message libre à la vendeuse, ou relance d'une boutique suspendue (message pré-rempli). */
+/** Message libre à le vendeur, ou relance d'une boutique suspendue (message pré-rempli). */
 function FenetreSms({ fiche, relance, onEnvoyer, onFermer }) {
   const prenom = fiche.responsable.split(" ")[0];
   const [message, setMessage] = useState(relance ? `Bonjour ${prenom}, 3 commandes attendent d'être expédiées. Expédiez-les pour réactiver votre boutique.` : "");
@@ -132,9 +132,8 @@ export default function BoutiqueAdmin() {
   const etat = decision.etat ?? fiche.etatInitial; // active | suspendue | fermee
   const suspendue = etat === "suspendue";
   const fermee = etat === "fermee";
-  const prenom = fiche.responsable.split(" ")[0];
   const nbProduits = fiche.kpis.produits;
-  const retour = suspendue || fermee ? { onglet: "suspendues", libelle: "Vendeuses · Suspendues" } : { onglet: "actives", libelle: "Vendeuses · Actives" };
+  const retour = suspendue || fermee ? { onglet: "suspendues", libelle: "Vendeurs · Suspendues" } : { onglet: "actives", libelle: "Vendeurs · Actives" };
 
   const noter = (changement) => decider("boutiques", { [id]: { ...decision, ...changement } });
 
@@ -162,7 +161,7 @@ export default function BoutiqueAdmin() {
 
   const suspendre = (motif) => {
     noter({ etat: "suspendue", evenement: "suspension", motif, depuis: "9 déc. 2026" });
-    afficherToast({ titre: "Boutique suspendue", texte: `${fiche.nom} est masquée · la vendeuse est prévenue par SMS.` });
+    afficherToast({ titre: "Boutique suspendue", texte: `${fiche.nom} est masquée · le vendeur est prévenu par SMS.` });
   };
 
   const fermer = () => {
@@ -183,7 +182,7 @@ export default function BoutiqueAdmin() {
         {fiche.photoResponsable
           ? <img src={`/assets/images/${fiche.photoResponsable}.jpg`} alt="" width="48" height="48" />
           : <span className="identite-admin__initiales identite-admin__initiales--grand" aria-hidden="true">{initiales(fiche.responsable)}</span>}
-        <p><strong>{fiche.responsable}</strong><span>Vendeuse depuis {fiche.responsableDepuis}</span></p>
+        <p><strong>{fiche.responsable}</strong><span>Vendeur depuis {fiche.responsableDepuis}</span></p>
       </div>
       <Infos lignes={suspendue || fermee ? [
         ["Téléphone", <span className="sans-coupure" key="t">{fiche.telephone}</span>],
@@ -322,7 +321,7 @@ export default function BoutiqueAdmin() {
               {responsable}
               <p className="information-admin information-admin--sable">
                 <Icone nom="admin/bouclier-18" width="18" height="18" />
-                <span>Les acheteuses ne voient jamais le numéro de la vendeuse : tout passe par Sunu Luuma.</span>
+                <span>Les acheteuses ne voient jamais le numéro du vendeur : tout passe par Sunu Luuma.</span>
               </p>
             </div>
           </div>
@@ -336,14 +335,14 @@ export default function BoutiqueAdmin() {
       {fenetre === "reactiver" && (
         <FenetreConfirmation
           titre={`Réactiver ${fiche.nom} ?`}
-          texte={`La vitrine et les ${nbProduits} produits redeviennent visibles immédiatement. ${prenom} est prévenue par SMS.`}
+          texte={`La vitrine et les ${nbProduits} produits redeviennent visibles immédiatement. Le vendeur est prévenu par SMS.`}
           libelle="Réactiver" onConfirmer={reactiver} onFermer={() => setFenetre(null)}
         />
       )}
       {fenetre === "fermer" && (
         <FenetreConfirmation
           titre="Fermer définitivement la boutique ?"
-          texte={`Cette action est irréversible : la vitrine est supprimée, les ${fiche.commandesConcernees.length} commandes en cours sont remboursées aux clientes et la vendeuse est prévenue par SMS.`}
+          texte={`Cette action est irréversible : la vitrine est supprimée, les ${fiche.commandesConcernees.length} commandes en cours sont remboursées aux clientes et le vendeur est prévenu par SMS.`}
           avertissement="Pensez à exporter l'historique des ventes avant de fermer."
           libelle="Fermer la boutique" danger onConfirmer={fermer} onFermer={() => setFenetre(null)}
         />

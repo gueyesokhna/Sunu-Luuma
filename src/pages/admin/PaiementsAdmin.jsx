@@ -43,7 +43,7 @@ export default function PaiementsAdmin() {
 
   return (
     <div className="page-admin">
-      <TitreAdmin titre="Paiements et versements" texte="Encaissements, commission de 10 % et versements aux vendeuses · décembre 2026">
+      <TitreAdmin titre="Paiements et versements" texte="Encaissements, commission de 10 % et versements aux vendeurs · décembre 2026">
         <button className="bouton bouton--secondaire bouton--admin" type="button" onClick={exporter}>Exporter</button>
         <button className="bouton bouton--admin" type="button" disabled={!aVerser.length} onClick={lancer}>Lancer les versements</button>
       </TitreAdmin>
@@ -51,7 +51,7 @@ export default function PaiementsAdmin() {
       <div className="indicateurs-admin">
         <KpiAdmin icone="kpi-portefeuille" badge={STATISTIQUES_PAIEMENTS.evolution} classeBadge="badge--livree" valeur={formaterPrixCourt(STATISTIQUES_PAIEMENTS.encaisse)} libelle="Encaissé ce mois" />
         <KpiAdmin icone="kpi-statistiques" badge="10 %" classeBadge="badge--nouvelle" valeur={formaterPrixCourt(STATISTIQUES_PAIEMENTS.commission)} libelle="Commission Sunu Luuma" />
-        <KpiAdmin icone="kpi-succes" valeur={formaterPrixCourt(verse)} libelle="Versé aux vendeuses" />
+        <KpiAdmin icone="kpi-succes" valeur={formaterPrixCourt(verse)} libelle="Versé aux vendeurs" />
         <KpiAdmin
           icone="kpi-horloge"
           badge={aVerser.length ? `${aVerser.length} boutiques` : undefined}
@@ -62,7 +62,7 @@ export default function PaiementsAdmin() {
 
       <div className="colonnes-admin colonnes-admin--moyens">
         <TableauAdmin
-          titre="Versements aux vendeuses"
+          titre="Versements aux vendeurs"
           sousTitre="Versement = ventes − 10 %"
           colonnes={COLONNES}
           compact

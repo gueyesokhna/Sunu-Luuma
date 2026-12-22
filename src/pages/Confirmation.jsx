@@ -18,7 +18,7 @@ export default function Confirmation() {
     <div className="confirmation sans-entete">
       <EnteteSucces
         titre={`Merci ${prenom}, votre commande est confirmée\u00a0!`}
-        texte={`Paiement ${commande.moyen} reçu. Les vendeuses préparent vos articles.`}
+        texte={`Paiement ${commande.moyen} reçu. Les vendeurs préparent vos articles.`}
       />
       <div className="confirmation__contenu">
         <dl className="montants">

@@ -72,7 +72,7 @@ function FenetreCommission({ taux, onEnregistrer, onFermer }) {
     >
       <Champ libelle="Taux de commission (%)" type="text" inputMode="decimal" maxLength="4" value={valeur} onChange={(evenement) => setValeur(evenement.target.value)} aria-invalid={!valide} />
       {!valide && <p className="champ-admin__erreur" role="alert">Entrez un taux entre 1 et 30 %.</p>}
-      <InformationAdmin icone="telephone-sms-16" taille={16}>Les vendeuses reçoivent un SMS 7 jours avant l'entrée en vigueur.</InformationAdmin>
+      <InformationAdmin icone="telephone-sms-16" taille={16}>Les vendeurs reçoivent un SMS 7 jours avant l'entrée en vigueur.</InformationAdmin>
     </FenetreAdmin>
   );
 }
@@ -105,7 +105,7 @@ function FenetreCategorie({ onAjouter, onFermer }) {
   return (
     <FenetreAdmin
       titre="Ajouter une catégorie"
-      texte="Les vendeuses pourront classer leurs produits dans cette catégorie."
+      texte="Les vendeurs pourront classer leurs produits dans cette catégorie."
       onFermer={onFermer}
       actions={(fermer) => (
         <>
@@ -199,7 +199,7 @@ export default function ParametresAdmin() {
             <dl className="infos-admin">
               <div><dt>Taux appliqué sur chaque vente</dt><dd className="parametre-admin__taux">{parametres.commission} %</dd></div>
               <div><dt>Base de calcul</dt><dd>Prix des articles, hors livraison</dd></div>
-              <div><dt>Versement aux vendeuses</dt><dd>Après confirmation de livraison</dd></div>
+              <div><dt>Versement aux vendeurs</dt><dd>Après confirmation de livraison</dd></div>
             </dl>
           </section>
 
@@ -276,7 +276,7 @@ export default function ParametresAdmin() {
           onFermer={fermerFenetre}
           onEnregistrer={(taux) => {
             modifier({ commission: taux });
-            afficherToast({ titre: "Commission mise à jour", texte: `Nouveau taux : ${taux} % · les vendeuses sont prévenues par SMS.` });
+            afficherToast({ titre: "Commission mise à jour", texte: `Nouveau taux : ${taux} % · les vendeurs sont prévenus par SMS.` });
           }}
         />
       )}
@@ -295,7 +295,7 @@ export default function ParametresAdmin() {
           onFermer={fermerFenetre}
           onAjouter={(nom) => {
             modifier({ categories: [...parametres.categories, nom] });
-            afficherToast({ titre: "Catégorie ajoutée", texte: `« ${nom} » est disponible pour les vendeuses.` });
+            afficherToast({ titre: "Catégorie ajoutée", texte: `« ${nom} » est disponible pour les vendeurs.` });
           }}
         />
       )}

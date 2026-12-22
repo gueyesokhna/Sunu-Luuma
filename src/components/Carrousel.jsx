@@ -37,12 +37,11 @@ export default function Carrousel({ annonces }) {
       onBlur={() => setEnPause(false)}
     >
       <div className="carrousel__piste" ref={piste} onScroll={surDefilement}>
-        {annonces.map(({ surtitre, titre, texte, image, action }) => (
+        {annonces.map(({ surtitre, titre, image, action }) => (
           <article className="diapo" key={titre}>
             <div className="diapo__texte">
               <p className="diapo__surtitre">{surtitre}</p>
               <h2 className="diapo__titre">{titre}</h2>
-              <p>{texte}</p>
               {action && <Link className="bouton bouton--secondaire" to={action.lien}>{action.libelle}</Link>}
             </div>
             <img className="diapo__visuel" src={image} alt="" />

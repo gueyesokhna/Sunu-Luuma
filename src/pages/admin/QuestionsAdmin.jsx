@@ -6,7 +6,7 @@ import { etoiles, FILTRES_QUESTIONS, QUESTIONS_A_RELIRE, QUESTIONS_PUBLIEES, QUE
 
 const TYPES = {
   question: { badge: "Question", publie: "Question publiée", refuse: "Question refusée" },
-  reponse: { badge: "Réponse vendeuse", publie: "Réponse publiée", refuse: "Réponse refusée" },
+  reponse: { badge: "Réponse vendeur", publie: "Réponse publiée", refuse: "Réponse refusée" },
   avis: { badge: "Avis", publie: "Avis publié", refuse: "Avis refusé" },
 };
 
@@ -14,7 +14,7 @@ const REGLES = [
   "Pas de numéro de téléphone, WhatsApp ou lien externe",
   "Pas de propos injurieux ou discriminants",
   "Questions liées au produit uniquement",
-  "Les réponses des vendeuses sont relues aussi",
+  "Les réponses des vendeurs sont relues aussi",
 ];
 
 const lireFiltre = (groupe, contenu, choix) => {
@@ -89,7 +89,7 @@ function FenetreRefus({ contenu, onRefuser, onFermer }) {
   );
 }
 
-/** Question, réponse de vendeuse ou avis à relire avant publication. */
+/** Question, réponse de vendeur ou avis à relire avant publication. */
 function CarteRelecture({ contenu, decision, onPublier, onRefuser }) {
   const type = TYPES[contenu.type];
   const nom = `${type.badge.toLowerCase()} de ${contenu.auteur}`;
@@ -111,7 +111,7 @@ function CarteRelecture({ contenu, decision, onPublier, onRefuser }) {
       <p className="relecture-admin__message">« {contenu.message} »</p>
       {contenu.reponse && (
         <div className="relecture-admin__reponse">
-          <span>Réponse de la vendeuse</span>
+          <span>Réponse du vendeur</span>
           <p>{contenu.reponse}</p>
         </div>
       )}
@@ -157,7 +157,7 @@ export default function QuestionsAdmin() {
     if (decision === "publie") {
       afficherToast({ titre: type.publie, texte: `Visible sous « ${contenu.produit} » (${contenu.boutique}).` });
     } else if (contenu.alerte) {
-      afficherToast({ titre: type.refuse, texte: `Pas de contact direct entre clientes et vendeuses. ${contenu.auteur} a été prévenue.` });
+      afficherToast({ titre: type.refuse, texte: `Pas de contact direct entre clientes et vendeurs. ${contenu.auteur} a été prévenue.` });
     } else {
       afficherToast({ titre: type.refuse, texte: `Le motif a été envoyé par SMS à ${contenu.auteur}.` });
     }
@@ -165,7 +165,7 @@ export default function QuestionsAdmin() {
 
   return (
     <div className="page-admin">
-      <TitreAdmin titre="Questions et avis" texte="Relisez les questions, les réponses des vendeuses et les avis avant publication." />
+      <TitreAdmin titre="Questions et avis" texte="Relisez les questions, les réponses des vendeurs et les avis avant publication." />
 
       <BarreOutilsAdmin
         libelleOnglets="Statut des contenus"

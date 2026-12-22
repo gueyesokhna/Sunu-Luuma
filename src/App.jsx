@@ -180,8 +180,8 @@ export default function App() {
         <Route path="mot-de-passe-oublie/termine" element={<MotDePasseModifieAdmin />} />
         <Route element={<EspaceAdmin />}>
           <Route index element={<TableauDeBordAdmin />} />
-          <Route path="vendeuses" element={<VendeusesAdmin />} />
-          <Route path="vendeuses/:id" element={<DossierVendeuseAdmin />} />
+          <Route path="vendeurs" element={<VendeusesAdmin />} />
+          <Route path="vendeurs/:id" element={<DossierVendeuseAdmin />} />
           <Route path="boutiques/:id" element={<BoutiqueAdmin />} />
           <Route path="produits" element={<ProduitsAdmin />} />
           <Route path="commandes" element={<CommandesAdmin />} />

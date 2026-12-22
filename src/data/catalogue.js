@@ -124,20 +124,17 @@ export const ANNONCES = [
   {
     surtitre: "Nouvelles vitrines",
     titre: "À chacun sa vitrine",
-    texte: "Soins, voiles et accessoires des entrepreneurs sénégalais.",
     image: image("banniere-1"),
     action: { libelle: "Découvrir", lien: "/boutiques" },
   },
   {
     surtitre: "Livraison suivie",
     titre: "Livré chez vous en 48\u00a0h",
-    texte: "Suivez votre colis à chaque étape, partout à Dakar.",
     image: image("banniere-2"),
   },
   {
     surtitre: "Paiement sécurisé",
     titre: "Wave, Orange Money ou carte",
-    texte: "Le vendeur est payé seulement après votre réception.",
     image: image("banniere-3"),
   },
 ];

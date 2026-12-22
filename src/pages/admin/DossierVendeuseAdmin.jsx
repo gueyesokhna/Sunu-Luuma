@@ -44,7 +44,7 @@ function FenetreVitrine({ dossier, onFermer }) {
   );
 }
 
-/** Le motif part par SMS à la vendeuse, qui peut corriger son dossier. */
+/** Le motif part par SMS à le vendeur, qui peut corriger son dossier. */
 function FenetreRefus({ dossier, onRefuser, onFermer }) {
   const [motif, setMotif] = useState("");
   return (
@@ -190,7 +190,7 @@ export default function DossierVendeuseAdmin() {
               <>
                 <button className="bouton bouton--grand bouton--admin-grand" type="button" onClick={valider}>Valider la boutique</button>
                 <button className="bouton bouton--secondaire bouton--grand bouton--admin-grand" type="button" onClick={() => setFenetre("refus")}>Refuser le dossier</button>
-                <p className="dossier-admin__note">La vendeuse est prévenue par SMS de la décision.</p>
+                <p className="dossier-admin__note">Le vendeur est prévenu par SMS de la décision.</p>
               </>
             )}
           </section>

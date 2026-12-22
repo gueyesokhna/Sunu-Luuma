@@ -8,7 +8,7 @@ export const QUESTIONS = [
     reponse: "Ouvrez Mon compte puis Mes commandes et touchez « Suivre ». Vous voyez chaque étape : confirmée, préparée, en livraison, livrée.",
   },
   {
-    question: "Quand la vendeuse est-elle payée ?",
+    question: "Quand le vendeur est-elle payée ?",
     reponse: "Après la réception de votre colis. Jusque-là, Sunu Luuma garde votre paiement en sécurité.",
   },
   {
@@ -20,7 +20,7 @@ export const QUESTIONS = [
     reponse: "Wave, Orange Money et la carte bancaire (Visa ou Mastercard).",
   },
   {
-    question: "Puis-je contacter directement la vendeuse ?",
+    question: "Puis-je contacter directement le vendeur ?",
     reponse: "Non, les échanges passent par Sunu Luuma pour protéger vos achats. Posez votre question sur la page du produit, ou contactez le support pour une commande.",
   },
 ];

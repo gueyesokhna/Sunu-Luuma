@@ -161,7 +161,7 @@ main { flex: 1; }
 }
 .diapo__texte { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
 .diapo__surtitre { font: var(--legende-forte); }
-.diapo__titre { color: var(--ecume-albatre); font: var(--titre-2); }
+.diapo__titre { color: var(--ecume-albatre); font: var(--titre-2); font-weight: 700; }
 .diapo__visuel { width: 112px; height: 150px; border-radius: 12px; object-fit: cover; }
 
 .carrousel__points { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }

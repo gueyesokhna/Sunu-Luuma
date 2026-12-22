@@ -38,7 +38,7 @@ function etapes(commande, statut) {
 
 const REPERES = { fait: "admin/valider-14", cours: "admin/horloge-14", annule: "admin/annule-14" };
 
-/** Le SMS part du numéro de Sunu Luuma : la vendeuse ne voit jamais le numéro de la cliente. */
+/** Le SMS part du numéro de Sunu Luuma : le vendeur ne voit jamais le numéro de la cliente. */
 function FenetreSms({ commande, statut, onEnvoyer, onFermer }) {
   const prenom = commande.cliente.split(" ")[0];
   const suite = {
@@ -51,7 +51,7 @@ function FenetreSms({ commande, statut, onEnvoyer, onFermer }) {
   return (
     <FenetreAdmin
       titre={`Envoyer un SMS à ${commande.cliente}`}
-      texte={`Commande ${commande.numero} · le message part au ${masquerTelephone(commande.telephone)}. La vendeuse ne voit pas ce numéro.`}
+      texte={`Commande ${commande.numero} · le message part au ${masquerTelephone(commande.telephone)}. Le vendeur ne voit pas ce numéro.`}
       onFermer={onFermer}
       actions={(fermer) => (
         <>
@@ -96,11 +96,11 @@ export default function DetailCommandeAdmin() {
   const annuler = () => {
     decider("commandes", { [numero]: "annulee" });
     setConfirmation(false);
-    afficherToast({ titre: "Commande annulée", texte: `${rembourse}. Cliente et vendeuses prévenues par SMS.` });
+    afficherToast({ titre: "Commande annulée", texte: `${rembourse}. Cliente et vendeurs prévenus par SMS.` });
   };
 
   const information = {
-    annulee: { icone: "alerte-18", texte: `Commande annulée : ${rembourse}. Aucun versement aux vendeuses.` },
+    annulee: { icone: "alerte-18", texte: `Commande annulée : ${rembourse}. Aucun versement aux vendeurs.` },
     livree: { icone: "portefeuille-18", texte: "Livraison confirmée avec le code de remise : versements en cours.", succes: true },
   }[statut] ?? { icone: "portefeuille-18", texte: "Les versements partent automatiquement après la confirmation de livraison.", succes: true };
 
@@ -150,7 +150,7 @@ export default function DetailCommandeAdmin() {
             <InfosAdmin lignes={[
               [`Commission Sunu Luuma (${TAUX_COMMISSION * 100} % de ${formaterPrixCourt(sousTotal)})`, formaterPrixCourt(commission)],
               ...parBoutique.map(([boutique, montant]) => [`Versement ${boutique} · ${VERSEMENT_BOUTIQUES[boutique]}`, formaterPrixCourt(montant)]),
-              ["Total versé aux vendeuses", formaterPrixCourt(sousTotal - commission), "fort"],
+              ["Total versé aux vendeurs", formaterPrixCourt(sousTotal - commission), "fort"],
             ]} />
             <div className={information.succes ? "information-admin information-admin--succes" : "information-admin"}>
               <Icone nom={`admin/${information.icone}`} width="18" height="18" />
@@ -211,7 +211,7 @@ export default function DetailCommandeAdmin() {
               ) : (
                 <button className="bouton bouton--secondaire bouton--grand bouton--admin-grand" type="button" onClick={() => setConfirmation(true)}>Annuler et rembourser</button>
               )}
-              <p className="dossier-admin__note commande-admin__note">La cliente et les vendeuses passent par Sunu Luuma : aucun contact direct.</p>
+              <p className="dossier-admin__note commande-admin__note">La cliente et les vendeurs passent par Sunu Luuma : aucun contact direct.</p>
             </section>
           )}
         </div>

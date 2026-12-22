@@ -48,7 +48,7 @@ function CarteModeration({ produit, decision, onApprouver, onRefuser }) {
         <p className="moderation-admin__decision" role="status">
           {decision.etat === "publie"
             ? <span className="badge badge--livree">Publié dans la vitrine</span>
-            : <span className="badge badge--nouvelle">Refusé · vendeuse prévenue</span>}
+            : <span className="badge badge--nouvelle">Refusé · vendeur prévenu</span>}
         </p>
       ) : (
         <div className="moderation-admin__actions">
@@ -60,13 +60,13 @@ function CarteModeration({ produit, decision, onApprouver, onRefuser }) {
   );
 }
 
-/** Le motif part par SMS à la vendeuse ; l'alerte du contrôle automatique est proposée d'office. */
+/** Le motif part par SMS à le vendeur ; l'alerte du contrôle automatique est proposée d'office. */
 function FenetreRefus({ produit, onRefuser, onFermer }) {
   const [motif, setMotif] = useState(produit.alerte ?? "");
   return (
     <FenetreAdmin
       titre={`Refuser « ${produit.nom} »`}
-      texte={`La vendeuse de ${produit.boutique} reçoit ce motif par SMS et peut corriger son produit depuis son espace vendeur.`}
+      texte={`Le vendeur de ${produit.boutique} reçoit ce motif par SMS et peut corriger son produit depuis son espace vendeur.`}
       onFermer={onFermer}
       actions={(fermer) => (
         <>
@@ -198,7 +198,7 @@ export default function ProduitsAdmin() {
       {onglet === "refuses" && (
         <TableauAdmin
           titre="Produits refusés"
-          sousTitre="La vendeuse reçoit le motif par SMS"
+          sousTitre="Le vendeur reçoit le motif par SMS"
           colonnes={COLONNES_REFUSES}
           lignes={tousRefuses.filter(garder)}
           cle="id"
@@ -213,7 +213,7 @@ export default function ProduitsAdmin() {
       )}
 
       <InformationAdmin icone="alerte-18" taille={18}>
-        En cas de refus, la vendeuse reçoit le motif par SMS et peut corriger son produit depuis son espace vendeur.
+        En cas de refus, le vendeur reçoit le motif par SMS et peut corriger son produit depuis son espace vendeur.
       </InformationAdmin>
 
       {refus && (
@@ -222,7 +222,7 @@ export default function ProduitsAdmin() {
           onFermer={() => setRefus(null)}
           onRefuser={(motif) => {
             decider("produits", { [refus.id]: { etat: "refuse", motif } });
-            afficherToast({ titre: "Produit refusé", texte: `Le motif a été envoyé par SMS à la vendeuse de ${refus.boutique}.` });
+            afficherToast({ titre: "Produit refusé", texte: `Le motif a été envoyé par SMS à le vendeur de ${refus.boutique}.` });
           }}
         />
       )}

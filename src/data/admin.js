@@ -21,7 +21,7 @@ export const A_TRAITER = { vendeuses: 4, produits: 7, questions: 5, retours: 2, 
 /** `iconeActive` : variante bordeaux de la rubrique ouverte. `rubrique` : clé du nombre « à traiter ». */
 export const MENU_ADMIN = [
   { chemin: "/admin", libelle: "Tableau de bord", icone: "menu-statistiques", iconeActive: "kpi-statistiques", fin: true },
-  { chemin: "/admin/vendeuses", libelle: "Vendeuses", icone: "menu-boutique", iconeActive: "kpi-boutique", rubrique: "vendeuses" },
+  { chemin: "/admin/vendeuses", libelle: "Vendeurs", icone: "menu-boutique", iconeActive: "kpi-boutique", rubrique: "vendeuses" },
   { chemin: "/admin/produits", libelle: "Produits", icone: "menu-etiquette", iconeActive: "menu-etiquette-actif", rubrique: "produits" },
   { chemin: "/admin/commandes", libelle: "Commandes", icone: "menu-colis", iconeActive: "kpi-colis" },
   { chemin: "/admin/questions", libelle: "Questions et avis", icone: "menu-question", iconeActive: "menu-question-actif", rubrique: "questions" },
@@ -32,14 +32,14 @@ export const MENU_ADMIN = [
 ];
 
 export const TACHES = [
-  { chemin: "/admin/vendeuses", titre: "Demandes de vendeuses", detail: "Dossiers à valider", icone: "tache-boutique", rubrique: "vendeuses" },
+  { chemin: "/admin/vendeuses", titre: "Demandes de vendeurs", detail: "Dossiers à valider", icone: "tache-boutique", rubrique: "vendeuses" },
   { chemin: "/admin/produits", titre: "Produits à modérer", detail: "Avant publication", icone: "tache-etiquette", rubrique: "produits" },
   { chemin: "/admin/questions", titre: "Questions et avis", detail: "À relire avant publication", icone: "tache-question", rubrique: "questions" },
   { chemin: "/admin/retours", titre: "Retours et litiges", detail: "Garantie de retour", icone: "tache-retour", rubrique: "retours" },
   { chemin: "/admin/support", titre: "Demandes de support", detail: "Via « Besoin d'aide ? »", icone: "tache-aide", rubrique: "support" },
 ];
 
-/** Indicateurs par période. Les vendeuses actives se comptent toujours sur le mois. */
+/** Indicateurs par période. Les vendeurs actifs se comptent toujours sur le mois. */
 export const PERIODES = [
   { id: "jour", onglet: "Aujourd'hui", resume: "aujourd'hui", ventes: 236000, libelleVentes: "Ventes du jour", commandes: 18 },
   { id: "semaine", onglet: "7 jours", resume: "sur les 7 derniers jours", ventes: 1210000, libelleVentes: "Ventes sur 7 jours", commandes: 84 },
@@ -86,7 +86,7 @@ export const MEILLEURES_BOUTIQUES = [
 /** Raccourcis de la recherche globale. */
 export const SUGGESTIONS = [
   { chemin: "/admin/commandes/SL-24817", titre: "SL-24817 · Penda Kane", detail: "Commande · Beauty Shop · livrée", icone: "suggestion-colis" },
-  { chemin: "/admin/vendeuses/teranga-bijoux", titre: "Teranga Bijoux", detail: "Dossier vendeuse · à valider", icone: "tache-boutique" },
+  { chemin: "/admin/vendeuses/teranga-bijoux", titre: "Teranga Bijoux", detail: "Dossier vendeur · à valider", icone: "tache-boutique" },
   { chemin: "/admin/boutiques/beauty-shop", titre: "Beauty Shop", detail: "Boutique active · Khadija Diaw", icone: "tache-boutique" },
   { chemin: "/admin/boutiques/la-belle-peau", titre: "La Belle Peau", detail: "Boutique suspendue · Aminata Fall", icone: "suggestion-alerte" },
 ];
@@ -97,7 +97,7 @@ export const NOTIFICATIONS_ADMIN = [
   { id: "retour-0142", chemin: "/admin/retours", titre: "Retour ouvert : RT-0142", quand: "hier", icone: "tache-retour" },
 ];
 
-/* ---------- Vendeuses ---------- */
+/* ---------- Vendeurs ---------- */
 
 /** Dossiers d'inscription reçus, du plus ancien au plus récent. Les photos viennent de public/assets/images. */
 export const DOSSIERS = [
@@ -187,7 +187,7 @@ export const FILTRES_VENDEUSES = [
 
 /* ---------- Produits ---------- */
 
-/** Contrôle automatique : `alerte` signale ce que la vendeuse doit corriger. */
+/** Contrôle automatique : `alerte` signale ce que le vendeur doit corriger. */
 const PRODUITS_MAQUETTE_A_MODERER = [
   { id: "cerave", nom: "Crème hydratante CeraVe", categorie: "Soins & beauté", filtre: "Beauté", boutique: "Beauty Shop", prix: 15000, photo: "admin-produit-cerave" },
   { id: "lip-serum", nom: "Lip sérum hydratant", categorie: "Soins & beauté", filtre: "Beauté", boutique: "Zahra Skin", prix: 9500, photo: "admin-produit-lipserum" },
@@ -345,7 +345,7 @@ export function detailCommande(numero) {
 
 /* ---------- Questions et avis ---------- */
 
-/** `type` : question, reponse (réponse de la vendeuse) ou avis. `alerte` : contrôle automatique. */
+/** `type` : question, reponse (réponse du vendeur) ou avis. `alerte` : contrôle automatique. */
 export const QUESTIONS_A_RELIRE = [
   { id: "q-whatsapp", type: "question", produit: "Voile Pashmina uni", boutique: "Anita Hijab", photo: "admin-produit-voiles", auteur: "Ndèye Fall", quand: "il y a 12 min", message: "Vous pouvez me donner votre numéro WhatsApp pour commander directement ?", alerte: "Contact direct demandé" },
   { id: "r-peaux-sensibles", type: "reponse", produit: "Crème hydratante CeraVe", boutique: "Beauty Shop", photo: "admin-produit-cerave", auteur: "Beauty Shop", quand: "il y a 40 min", message: "Le produit convient-il aux peaux sensibles ?", reponse: "Oui, la crème est sans parfum et convient aux peaux sensibles. Elle s’applique matin et soir." },
@@ -439,7 +439,7 @@ export const MOYENS_PAIEMENT = [
 
 /* ---------- Support ---------- */
 
-/** `demandeur` : « Clientes » ou « Vendeuses » (filtre) ; `heure` : heure du message. */
+/** `demandeur` : « Clientes » ou « Vendeurs » (filtre) ; `heure` : heure du message. */
 export const TICKETS_OUVERTS = [
   {
     id: "T-0318", nom: "Mariama Ba", role: "Cliente", demandeur: "Clientes", priorite: "Urgente", sujet: "Où en est ma commande SL-24795 ?", quand: "il y a 8 min", statut: "nouveau",
@@ -448,7 +448,7 @@ export const TICKETS_OUVERTS = [
     pied: { libelle: "Voir la commande", chemin: "/admin/commandes/SL-24795" },
   },
   {
-    id: "T-0317", nom: "Khadija Diaw", role: "Vendeuse · Beauty Shop", demandeur: "Vendeuses", priorite: "Normale", sujet: "Changer mon numéro Wave de versement", quand: "il y a 1 h", statut: "en-cours",
+    id: "T-0317", nom: "Khadija Diaw", role: "Vendeur · Beauty Shop", demandeur: "Vendeurs", priorite: "Normale", sujet: "Changer mon numéro Wave de versement", quand: "il y a 1 h", statut: "en-cours",
     contexte: "Boutique Beauty Shop · prochain versement le 15 déc.", telephone: "+221 77 ••• •• 21", heure: "09:47",
     message: "Bonjour, je souhaite changer mon numéro Wave pour recevoir mes prochains versements. Comment faire ?",
     pied: { libelle: "Voir la boutique", chemin: "/admin/boutiques/beauty-shop" },
@@ -468,7 +468,7 @@ export const TICKETS_RESOLUS = [
 ];
 
 export const FILTRES_SUPPORT = [
-  { id: "demandeur", titre: "Demandeur", options: ["Clientes", "Vendeuses"] },
+  { id: "demandeur", titre: "Demandeur", options: ["Clientes", "Vendeurs"] },
   { id: "priorite", titre: "Priorité", options: ["Urgente", "Normale"] },
 ];
 
@@ -484,7 +484,7 @@ export const PARAMETRES_DEFAUT = {
   commission: 10,
   paiements: { Wave: true, "Orange Money": true, "Carte bancaire": true },
   alertes: {
-    "Nouvelle demande de vendeuse": true,
+    "Nouvelle demande de vendeur": true,
     "Litige ou retour ouvert": true,
     "Question signalée (contact direct)": true,
     "Résumé quotidien des ventes": false,
@@ -517,7 +517,7 @@ export const NOTIFICATIONS_PAGE = [
   { id: "n-retour", groupe: "Aujourd'hui", ton: "rose", icone: "notif-retour", titre: "Nouvelle demande de retour", detail: "Commande SL-24790 · Penda Kane · produit endommagé", quand: "Il y a 2 h", nonLue: true, chemin: "/admin/retours" },
   { id: "n-suspendue", groupe: "Aujourd'hui", ton: "rose", icone: "notif-alerte", titre: "Boutique suspendue automatiquement", detail: "La Belle Peau · 3 commandes non expédiées depuis plus de 5 jours", quand: "Il y a 5 h", chemin: "/admin/boutiques/la-belle-peau" },
   { id: "n-ticket", groupe: "Aujourd'hui", ton: "ambre", icone: "notif-aide", titre: "Nouveau ticket support", detail: "Mariama Ba : « Ma commande n'est pas encore arrivée »", quand: "Il y a 6 h", chemin: "/admin/support" },
-  { id: "n-versements", groupe: "Cette semaine", ton: "vert", icone: "notif-portefeuille", titre: "Versements prêts à lancer", detail: "6 vendeuses à payer · 412 500 F", quand: "Hier", chemin: "/admin/paiements" },
+  { id: "n-versements", groupe: "Cette semaine", ton: "vert", icone: "notif-portefeuille", titre: "Versements prêts à lancer", detail: "6 vendeurs à payer · 412 500 F", quand: "Hier", chemin: "/admin/paiements" },
   { id: "n-avis", groupe: "Cette semaine", ton: "ambre", icone: "notif-question", titre: "5 questions et avis à relire", detail: "Modération avant publication sur les fiches produits", quand: "Mardi", chemin: "/admin/questions" },
   { id: "n-livree", groupe: "Cette semaine", ton: "vert", icone: "notif-colis", titre: "Commande livrée", detail: "SL-24817 · Penda Kane · Beauty Shop", quand: "Lundi", chemin: "/admin/commandes/SL-24817" },
   { id: "n-rapport", groupe: "Cette semaine", ton: "vert", icone: "notif-statistiques", titre: "Rapport hebdomadaire disponible", detail: "1 210 000 F de ventes sur les 7 derniers jours", quand: "Lundi", chemin: "/admin" },
@@ -566,7 +566,7 @@ const FICHES_MAQUETTE = {
     ],
     historique: [
       { icone: "alerte", ton: "rose", titre: "Suspension automatique", detail: "2 déc. 2026 · 09:00 · 3 commandes non expédiées après 5 jours" },
-      { icone: "sms", ton: "ambre", titre: "Rappel envoyé par SMS", detail: "30 nov. 2026 · sans réponse de la vendeuse" },
+      { icone: "sms", ton: "ambre", titre: "Rappel envoyé par SMS", detail: "30 nov. 2026 · sans réponse du vendeur" },
       { icone: "horloge", ton: "ambre", titre: "Avertissement · commande en retard", detail: "27 nov. 2026 · SL-24702" },
       { icone: "succes", ton: "vert", titre: "Boutique validée", detail: "14 mars 2026 · par Awa Sarr" },
     ],

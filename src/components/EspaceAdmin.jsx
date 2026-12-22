@@ -58,7 +58,7 @@ function RechercheAdmin() {
           aria-controls={`${id}-liste`}
           aria-activedescendant={actif >= 0 ? `${id}-${actif}` : undefined}
           aria-autocomplete="list"
-          placeholder="Rechercher une commande, une vendeuse, un produit…"
+          placeholder="Rechercher une commande, un vendeur, un produit…"
           value={texte}
           onFocus={() => setOuvert(true)}
           onClick={() => setOuvert(true)}

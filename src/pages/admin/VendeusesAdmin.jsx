@@ -132,7 +132,7 @@ export default function VendeusesAdmin() {
     } else {
       telechargerCsv(nom, ["Boutique", "Responsable", "Motif", "Depuis"], suspendues.map((b) => [b.nom, b.responsable, b.motif, b.depuis]));
     }
-    afficherToast({ titre: "Liste exportée", texte: "Le fichier des vendeuses (.csv) est téléchargé." });
+    afficherToast({ titre: "Liste exportée", texte: "Le fichier des vendeurs (.csv) est téléchargé." });
   };
 
   const actionDossier = (dossier) => {
@@ -149,13 +149,13 @@ export default function VendeusesAdmin() {
 
   return (
     <div className="page-admin">
-      <TitreAdmin titre="Vendeuses" texte="Validez les nouvelles boutiques et suivez les vendeuses inscrites.">
+      <TitreAdmin titre="Vendeurs" texte="Validez les nouvelles boutiques et suivez les vendeurs inscrits.">
         <button className="bouton bouton--secondaire bouton--admin" type="button" onClick={exporter}>Exporter la liste</button>
       </TitreAdmin>
 
       <div className="indicateurs-admin">
         <KpiAdmin icone="kpi-boutique" badge={aTraiter.vendeuses ? STATISTIQUES_VENDEUSES.attenteDepuis : undefined} valeur={aTraiter.vendeuses} libelle="Dossiers à valider" />
-        <KpiAdmin icone="kpi-succes" badge={`+${STATISTIQUES_VENDEUSES.nouvellesCeMois + valides.length} ce mois`} classeBadge="badge--livree" valeur={totalActives} libelle="Vendeuses actives" onClick={() => changerOnglet("actives")} />
+        <KpiAdmin icone="kpi-succes" badge={`+${STATISTIQUES_VENDEUSES.nouvellesCeMois + valides.length} ce mois`} classeBadge="badge--livree" valeur={totalActives} libelle="Vendeurs actifs" onClick={() => changerOnglet("actives")} />
         <KpiAdmin icone="kpi-alerte" valeur={BOUTIQUES_SUSPENDUES.length} libelle="Boutiques suspendues" onClick={() => changerOnglet("suspendues")} />
         <KpiAdmin icone="kpi-horloge" badge={STATISTIQUES_VENDEUSES.objectif} classeBadge="badge--livree" valeur={STATISTIQUES_VENDEUSES.delaiMoyen} libelle="Délai moyen de validation" />
       </div>
@@ -236,7 +236,7 @@ export default function VendeusesAdmin() {
       )}
 
       <InformationAdmin>
-        Une boutique n'est visible par les clientes qu'après validation de son dossier. La vendeuse est prévenue par SMS de chaque décision.
+        Une boutique n'est visible par les clientes qu'après validation de son dossier. Le vendeur est prévenu par SMS de chaque décision.
       </InformationAdmin>
 
       {relance && (

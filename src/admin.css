@@ -318,7 +318,7 @@
 }
 
 /* =====================================================================
-   Vendeuses, dossier, produits, commandes
+   Vendeurs, dossier, produits, commandes
    ===================================================================== */
 .page-admin { display: flex; flex-direction: column; gap: 24px; }
 .page-admin .badge { border-radius: 12px; white-space: nowrap; }
@@ -444,7 +444,7 @@ button.kpi-admin { width: 100%; text-align: left; cursor: pointer; }
 .vitrine-admin__produits span { overflow: hidden; font: var(--corps-fort); text-overflow: ellipsis; white-space: nowrap; }
 .vitrine-admin__produits strong { color: var(--bordeaux); font: var(--corps-fort); font-weight: 600; }
 
-/* Dossier vendeuse */
+/* Dossier vendeur */
 .titre-admin > div.dossier-admin__identite { display: flex; flex-direction: row; align-items: center; gap: 16px; min-width: 0; }
 .dossier-admin__identite img { flex-shrink: 0; border: 1px solid var(--quartz-fume); border-radius: 16px; }
 .dossier-admin__identite > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }

@@ -23,9 +23,9 @@ const COLONNES_RESOLUS = [
 ];
 
 const RESULTATS = {
-  echange: "Échange proposé : la vendeuse renvoie l'article une fois le colis récupéré.",
+  echange: "Échange proposé : le vendeur renvoie l'article une fois le colis récupéré.",
   rembourse: "Remboursement lancé : la cliente est remboursée sous 48 h.",
-  rejete: "Demande rejetée : la commande reste acquise à la vendeuse.",
+  rejete: "Demande rejetée : la commande reste acquise à le vendeur.",
 };
 
 const moyenDe = (numero) => {
@@ -33,13 +33,13 @@ const moyenDe = (numero) => {
   return paiement === "Carte" ? "carte bancaire" : paiement;
 };
 
-/** Le motif part par SMS à la cliente et à la vendeuse. */
+/** Le motif part par SMS à la cliente et à le vendeur. */
 function FenetreRejet({ retour, onRejeter, onFermer }) {
   const [motif, setMotif] = useState("");
   return (
     <FenetreAdmin
       titre="Rejeter la demande"
-      texte={`${retour.cliente} et ${retour.boutique} reçoivent ce motif par SMS. La commande reste acquise à la vendeuse.`}
+      texte={`${retour.cliente} et ${retour.boutique} reçoivent ce motif par SMS. La commande reste acquise à le vendeur.`}
       onFermer={onFermer}
       actions={(fermer) => (
         <>
@@ -109,7 +109,7 @@ function DetailRetour({ retour, decision, motif, onDecider, zone }) {
           </div>
         </>
       )}
-      <p className="retour-admin__note">La cliente et la vendeuse sont prévenues par SMS de la décision.</p>
+      <p className="retour-admin__note">La cliente et le vendeur sont prévenus par SMS de la décision.</p>
     </section>
   );
 }
