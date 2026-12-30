@@ -2,7 +2,7 @@ import { Link, useSearchParams } from "react-router";
 import { useCompte } from "../CompteContext.jsx";
 import EnteteRetour from "../components/EnteteRetour.jsx";
 import Icone from "../components/Icone.jsx";
-import { HORAIRES_SUPPORT, QUESTIONS, TELEPHONE_SUPPORT } from "../data/support.js";
+import { HORAIRES_SUPPORT, messageWhatsApp, QUESTIONS, TELEPHONE_SUPPORT } from "../data/support.js";
 import { useVendeur } from "../VendeurContext.jsx";
 
 /** Aide et support. `?commande=` : commande pour laquelle la personne demande de l'aide. */
@@ -38,9 +38,11 @@ export default function Aide() {
               <a className="bouton bouton--grand" href={`tel:${TELEPHONE_SUPPORT.lien}`}>Appeler le {TELEPHONE_SUPPORT.affiche}</a>
               <a
                 className="bouton bouton--secondaire bouton--grand"
-                href={`sms:${TELEPHONE_SUPPORT.lien}?body=${encodeURIComponent(`Bonjour, j'ai besoin d'aide pour la commande ${commande.numero}.`)}`}
+                href={messageWhatsApp(`Bonjour, j'ai besoin d'aide pour la commande ${commande.numero}.`)}
+                target="_blank"
+                rel="noreferrer"
               >
-                Envoyer un SMS
+                Écrire sur WhatsApp
               </a>
             </>
           ) : (

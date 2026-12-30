@@ -1,4 +1,6 @@
-export const TELEPHONE_SUPPORT = { affiche: "+221 33 800 00 00", lien: "+221338000000" };
+/** Numéro unique du support : appel direct ou message WhatsApp. */
+export const TELEPHONE_SUPPORT = { affiche: "76\u00a0251\u00a016\u00a072", lien: "+221762511672", whatsapp: "https://wa.me/221762511672" };
+export const messageWhatsApp = (message) => `${TELEPHONE_SUPPORT.whatsapp}?text=${encodeURIComponent(message)}`;
 export const HORAIRES_SUPPORT = "7 j/7, de 8 h à 21 h";
 
 // Les réponses 2 à 5 ne figurent pas dans la maquette : elles reprennent les règles affichées ailleurs sur le site.

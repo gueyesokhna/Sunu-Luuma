@@ -1,9 +1,15 @@
 import { useId, useState } from "react";
 import { Link, useLocation } from "react-router";
-import { HORAIRES_SUPPORT, TELEPHONE_SUPPORT } from "../data/support.js";
+import { HORAIRES_SUPPORT, messageWhatsApp, TELEPHONE_SUPPORT } from "../data/support.js";
 import Icone from "./Icone.jsx";
 
-const TELEPHONE = <>Appel ou SMS : <a href={`tel:${TELEPHONE_SUPPORT.lien}`}>{TELEPHONE_SUPPORT.affiche}</a></>;
+const TELEPHONE = (
+  <>
+    Appel : <a href={`tel:${TELEPHONE_SUPPORT.lien}`}>{TELEPHONE_SUPPORT.affiche}</a>
+    {" · "}
+    <a href={messageWhatsApp("Bonjour, j'ai besoin d'aide.")} target="_blank" rel="noreferrer">WhatsApp</a>
+  </>
+);
 
 const CLIENT = {
   phrase: "Commande, paiement et suivi passent uniquement par Sunu Luuma.",
